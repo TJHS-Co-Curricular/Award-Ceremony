@@ -20,6 +20,10 @@ Keypad/**/bridge-config.json
 # OBS 场景文件（含输出页密钥）
 obs/
 
+# Tractus（不用 OBS 的 NDI 输出）：下载的程序、含输出页密钥的网址
+Tractus/app/
+Tractus/网址.txt
+
 # 设计参考图（可能含真实照片、姓名）
 /Picture*.png
 /Picture*.jpg

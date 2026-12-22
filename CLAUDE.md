@@ -86,6 +86,7 @@ build/使用说明.txt         便携版说明（只在输出到 dist 时复制�
 docs/名单模版.xlsx        Excel 填写模版（照 2026 年正式资料的 23 个奖项和人数排好行 + 学会对照表 56 个 + 填写说明；没有任何得奖者资料；大类、分类不写年份）
 docs/awards-template.json 空模版（照 2026 年名单：奖项设定，没有得奖者；新的一年复制成 data/awards.json；import.js 的 impKey() 让「追加到现有奖项」比对大类 / 分类时不看开头的年份）
 start.bat                 启动源码版
+Tractus/                  不用 OBS 输出 NDI（试用中，维护者 2026-12-22）：start-ndi.bat → start-ndi.ps1（UTF-8 带 BOM，PowerShell 5.1），每个屏幕开一个 Tractus HtmlToNdi；⚠ 它的 --url 遇到「=」会切断，所以先开 about:blank 再 POST /seturl；app/（下载的程序）和 网址.txt（含密钥）不进 git
 README.md                 用户文档（中文）
 ```
 

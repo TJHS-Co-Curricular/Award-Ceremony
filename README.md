@@ -106,6 +106,20 @@
 - 「已连接的输出页」会显示「主屏·OBS」「副屏·OBS」，方便确认 OBS 已连上。
 - 没装 DistroAV 时导入也不会出错，只是 NDI 滤镜不生效；装好插件后重启 OBS 即可。
 
+## NDI 输出（不用 OBS，试用中）
+
+用现成的小程序 [Tractus HtmlToNdi](https://github.com/tractusevents/Tractus.HtmlToNdi/releases) 直接把输出页变成 NDI：
+
+1. 下载最新的 zip（约 200 MB），全部解压到 `Tractus\app\`。
+2. 先启动颁奖系统，再双击 `Tractus\start-ndi.bat`。每个屏幕输出一路，名称和 OBS 版一样（`AWARD-MAIN`、`AWARD-SIDE`），所以**不要和 OBS 同时开**。
+3. 要停止，在黑色窗口按 Enter。
+
+- 服务端在别的电脑：把控制端复制的输出页网址，一行一个写进 `Tractus\网址.txt`（主屏写第一行）。这个文件含密钥，不要外传。
+- 要透明：「效果控制 → 大会背景」选「透明」。
+- 透明是「预乘透明」（Premultiplied Alpha）：接收端如果可以选，要选这个，否则阴影、光点、细字的边缘会发暗。
+- 最高每秒 60 帧，不能改低。
+- ⚠ Tractus 的遥控端口（9999 起，每个屏幕一个）没有密码，同一网络的人可以用它换掉大屏画面。正式活动前要用防火墙挡住这些端口。
+
 ## 自动播放
 
 控制端中间的「自动播放」面板：
