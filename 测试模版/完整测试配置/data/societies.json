@@ -1,0 +1,64 @@
+{
+  "list": [
+    {
+      "code": "A01",
+      "zh": "学长团",
+      "en": "Prefectorial Board"
+    },
+    {
+      "code": "A02",
+      "zh": "图书馆协会",
+      "en": "Library Society"
+    },
+    {
+      "code": "B01",
+      "zh": "童军团",
+      "en": "Scouts"
+    },
+    {
+      "code": "B02",
+      "zh": "红新月会",
+      "en": "Red Crescent Society"
+    },
+    {
+      "code": "C01",
+      "zh": "华乐团",
+      "en": "Chinese Orchestra"
+    },
+    {
+      "code": "C02",
+      "zh": "合唱团",
+      "en": "Choir"
+    },
+    {
+      "code": "C07",
+      "zh": "二十四节令鼓队",
+      "en": "24 Festive Drums"
+    },
+    {
+      "code": "D01",
+      "zh": "篮球队",
+      "en": "Basketball Team"
+    },
+    {
+      "code": "E01",
+      "zh": "华文学会",
+      "en": "Chinese Language Society"
+    },
+    {
+      "code": "E02",
+      "zh": "英文学会",
+      "en": "English Language Society"
+    },
+    {
+      "code": "E03",
+      "zh": "科学学会",
+      "en": "Science Society"
+    },
+    {
+      "code": "E04",
+      "zh": "辩论社",
+      "en": "Debate Club"
+    }
+  ]
+}

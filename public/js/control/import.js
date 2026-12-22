@@ -104,7 +104,8 @@ function parseRows(text) {
         group: g("group"),
         groupSub: g("groupSub"),
         name: g("name"),
-        rest: [g("cls"), g("sid"), g("soc") || g("socName"), g("detail")],   // 有学会编号就存编号，没有才存学会名字
+        // 有学会编号就存编号，没有才存学会名字。照片栏空着时补一格空的照片位：备注写图片文件名 = 备注图片，不当照片（维护者 2026-12-22）
+        rest: [g("cls"), g("sid"), g("soc") || g("socName"), ...(g("photo") ? [] : [""]), g("detail")],
         photo: g("photo"),
         type: g("type"),
         win: g("win"),

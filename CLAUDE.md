@@ -77,11 +77,13 @@ public/                   网页（只有程序和样式，没有数据）
 start.sh                  Linux / macOS：启动服务端（⚠ 必须 LF，见 .gitattributes）
 Keypad/                   所有实体按键相关的东西都放这里（见 Keypad/README.md）：嘉宾揭晓按钮：Pico 版用 /api/guest/stream 的 "guestArmed"；ESP32 两个版本每 0.5 秒 GET /api/guest/button?k=&id=&rssi=&rtt=&miss=&up=&v=（回 {armed}，以服务端为准，顺便报信号和延迟，控制端显示），揭晓都用 /api/guest/reveal：pico-guest-button/（CircuitPython code.py 经 USB 串口和电脑端 bridge.js 交换一行一句的 KEY:DOWN / L:灯号，bridge 用 PowerShell 的 .NET SerialPort 开串口，零依赖；bridge-config.json 不进 git）、esp32-guest-button/（Arduino，自己连 WiFi；设置存 NVS（Preferences），插电按住按钮 / 未设置 / 60 秒连不上 WiFi 时开热点 AwardBox-XXXX（主机名同名，连上 WiFi 后打开按钮 IP 也是设置页） + 设置网页 192.168.4.1；可选的 secrets.h 只当默认值，不进 git）、esp32-guest-button-lcd/（同一份程序的屏幕版：灯换成 1602A，自己写的 HD44780 驱动只用 Wire，I2C 转接板或并口都可以；和灯版共用 NVS 命名空间 guestbtn，改了两边共有的逻辑要两个文件一起改）；test-protocol.js 用 Node 模拟 ESP32 的请求；code.py 是无关的 MIDI 键盘
 build.bat                 双击编译 exe（先跑 tests/，失败就停止）
-tests/                    自动测试（node:test，零依赖，只用假资料）：helper.js（复制 server.js + lib + public 到系统临时文件夹才跑；假名单每一栏都带记号，leaked() 查公开视图有没有未揭晓的东西；loadControl() 用假页面载入 core / editor / import）、show.test.js（流程 + 防泄露）、server.test.js（真的启动服务端）、import.test.js（Excel 导入、两边各一份的规则要一致）、structure.test.js（版本号、语法、顶层重名、换行、.gitignore）
+测试模版/                 假资料（可以进 git）：完整测试配置/ = 整场彩排用的 data/（28 个奖项、176 位）+ 批量导入版 + 学会对照表；外面两份小模版。加了名单新字段时一起更新；⚠ 里面的 data/ 会被 .gitignore 排除（故意不开例外），新增文件要指名 `git add -f`
+tests/                    自动测试（node:test，零依赖，只用假资料）：helper.js（复制 server.js + lib + public 到系统临时文件夹才跑；假名单每一栏都带记号，leaked() 查公开视图有没有未揭晓的东西；loadControl() 用假页面载入 core / editor / import）、show.test.js（流程 + 防泄露）、server.test.js（真的启动服务端）、import.test.js（Excel 导入、两边各一份的规则要一致）、samples.test.js（测试模版/ 和空模版跟得上目前格式、照片齐全、批量导入版 = awards.json）、structure.test.js（版本号、语法、顶层重名、换行、.gitignore）
 build/build-exe.js        SEA 打包脚本（离线）：bundle() 合并服务端代码，public/ 全部作为资源
 build/vendor/             随附的 postject（注入 SEA blob）和 resedit（改 exe 图标与版本信息），都是 MIT
 build/icon/               应用图标源文件：icon.svg（≥48px）、icon-small.svg（≤40px）、icon.ico、PNG
 build/使用说明.txt         便携版说明（只在输出到 dist 时复制）
+docs/名单模版.xlsx        Excel 填写模版（照 2026 年正式资料的 23 个奖项和人数排好行 + 学会对照表 56 个 + 填写说明；没有任何得奖者资料；大类、分类不写年份）
 docs/awards-template.json 空模版（照 2026 年名单：奖项设定，没有得奖者；新的一年复制成 data/awards.json；import.js 的 impKey() 让「追加到现有奖项」比对大类 / 分类时不看开头的年份）
 start.bat                 启动源码版
 README.md                 用户文档（中文）

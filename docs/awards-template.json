@@ -13,7 +13,8 @@
     "infoOn": false,
     "fontTitle": "file:KaiTi-1.ttf",
     "fontText": "file:times.ttf",
-    "year": "2026"
+    "year": "2026",
+    "socLabel": ""
   },
   "awards": [
     {

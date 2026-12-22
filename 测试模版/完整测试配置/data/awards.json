@@ -1,411 +1,1589 @@
 {
   "event": {
-    "title": "2026年度联课团体表扬大会",
-    "subtitle": "2026 CO-CURRICULAR ACTIVITIES AWARDS CEREMONY",
+    "title": "联课表扬大会",
+    "subtitle": "Co-Curricular Activities Commendation Ceremony",
     "groupIntro": true,
+    "photoKicker": true,
+    "date": "1月1日",
+    "time": "上午 8 时",
+    "venue": "测试礼堂",
+    "note": "（测试资料）",
+    "titleSize": 100,
+    "subSize": 60,
+    "infoOn": true,
     "fontTitle": "",
-    "fontText": ""
+    "fontText": "",
+    "year": "2026",
+    "socLabel": ""
   },
   "awards": [
     {
       "id": "x01",
-      "group": "成果汇报竞赛",
-      "groupSub": "ANNUAL REPORT COMPETITIONS",
-      "title": "团体网站比赛",
-      "subtitle": "Societies’ Website Competition",
-      "revealMode": "one",
+      "section": "2026 成果汇报竞赛奖",
+      "sectionSub": "ANNUAL REPORT COMPETITIONS",
+      "group": "2026 团体网站比赛",
+      "groupSub": "SOCIETIES' WEBSITE COMPETITION",
+      "groupNoNum": true,
+      "sectionNoList": true,
+      "title": "优秀奖",
+      "subtitle": "DISTINCTION AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "华乐团",
-          "detail": "冠军 Champion",
-          "type": "team",
-          "photo": "T01.jpg"
+          "name": "学长团",
+          "soc": "A01",
+          "photo": "T01.jpg",
+          "type": "team"
         },
         {
-          "name": "科学学会",
-          "detail": "亚军 1st Runner-up",
-          "type": "team",
-          "photo": "T02.jpg"
+          "name": "图书馆协会",
+          "soc": "A02",
+          "photo": "T02.jpg",
+          "type": "team"
         },
         {
           "name": "童军团",
-          "detail": "季军 2nd Runner-up",
-          "type": "team",
-          "photo": "T03.jpg"
+          "soc": "B01",
+          "photo": "T03.jpg",
+          "type": "team"
         }
       ]
     },
     {
       "id": "x02",
-      "group": "成果汇报竞赛",
-      "groupSub": "ANNUAL REPORT COMPETITIONS",
-      "title": "电子书面总结报告比赛",
-      "subtitle": "E-Annual Report Competition",
-      "revealMode": "all",
+      "section": "2026 成果汇报竞赛奖",
+      "sectionSub": "ANNUAL REPORT COMPETITIONS",
+      "group": "2026 团体网站比赛",
+      "groupSub": "SOCIETIES' WEBSITE COMPETITION",
+      "groupNoNum": true,
+      "sectionNoList": true,
+      "title": "特优奖",
+      "subtitle": "OUTSTANDING  AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "学长团",
-          "detail": "学长团Prefectorial Board",
-          "type": "team",
-          "photo": "T04.jpg"
+          "name": "红新月会",
+          "soc": "B02",
+          "photo": "T04.jpg",
+          "type": "team"
         },
         {
-          "name": "图书馆协会",
-          "detail": "图书馆协会Library Society",
-          "type": "team",
-          "photo": "T05.jpg"
-        },
-        {
-          "name": "辩论社",
-          "detail": "（团体无照片测试）",
+          "name": "华乐团",
+          "soc": "C01",
+          "photo": "T05.jpg",
           "type": "team"
         }
       ]
     },
     {
       "id": "x03",
-      "group": "联课活动个人表现最高成就奖项",
-      "groupSub": "INDIVIDUAL PERFORMANCE AWARDS HIGH ACHIEVERS IN CO-CURRICULAR ACTIVITIES",
-      "title": "铜奖",
-      "subtitle": "Bronze Award",
-      "revealMode": "one",
+      "section": "2026 成果汇报竞赛奖",
+      "sectionSub": "ANNUAL REPORT COMPETITIONS",
+      "group": "2026 电子书面总结报告比赛",
+      "groupSub": "E-ANNUAL REPORT COMPETITION",
+      "groupNoNum": true,
+      "sectionNoList": true,
+      "title": "优秀奖",
+      "subtitle": "DISTINCTION AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "陈小明",
-          "cls": "初一甲班",
-          "sid": "24001",
-          "detail": "学长团Prefectorial Board",
-          "photo": "P01.jpg"
+          "name": "合唱团",
+          "soc": "C02",
+          "photo": "T06.jpg",
+          "type": "team"
         },
         {
-          "name": "林小华",
-          "cls": "初一乙班",
-          "sid": "24008",
-          "detail": "童军团Scouts",
-          "photo": "P02.jpg"
+          "name": "二十四节令鼓队",
+          "soc": "C07",
+          "photo": "T07.jpg",
+          "type": "team"
         },
         {
-          "name": "王美玲",
-          "cls": "初二甲班",
-          "sid": "24015",
-          "detail": "华乐团Chinese Orchestra",
-          "photo": "P03.jpg"
-        },
-        {
-          "name": "欧阳志远",
-          "cls": "初二丙班",
-          "sid": "24022",
-          "detail": "图书馆协会Library Society",
-          "photo": "P04.jpg"
+          "name": "篮球队",
+          "soc": "D01",
+          "detail": "（团体没有照片）",
+          "type": "team"
         }
-      ],
-      "groupNoNum": true
+      ]
     },
     {
       "id": "x04",
-      "group": "联课活动个人表现最高成就奖项",
-      "groupSub": "INDIVIDUAL PERFORMANCE AWARDS HIGH ACHIEVERS IN CO-CURRICULAR ACTIVITIES",
-      "title": "银奖",
-      "subtitle": "Silver Award",
-      "revealMode": "one",
+      "section": "2026 成果汇报竞赛奖",
+      "sectionSub": "ANNUAL REPORT COMPETITIONS",
+      "group": "2026 电子书面总结报告比赛",
+      "groupSub": "E-ANNUAL REPORT COMPETITION",
+      "groupNoNum": true,
+      "sectionNoList": true,
+      "title": "特优奖",
+      "subtitle": "OUTSTANDING  AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "张伟",
-          "cls": "初三乙班",
-          "sid": "24029",
-          "detail": "红新月会Red Crescent Society",
-          "photo": "P05.jpg"
+          "name": "华文学会",
+          "soc": "E01",
+          "photo": "T09.jpg",
+          "type": "team"
         },
         {
-          "name": "李娜",
-          "cls": "高一甲班",
-          "sid": "24036",
-          "detail": "篮球队Basketball Team",
-          "photo": "P06.jpg"
-        },
-        {
-          "name": "黄嘉欣",
-          "cls": "高一丙班",
-          "sid": "24043",
-          "detail": "辩论社Debate Club",
-          "photo": "P07.jpg"
+          "name": "英文学会",
+          "soc": "E02",
+          "photo": "T01.jpg",
+          "type": "team"
         }
-      ],
-      "groupNoNum": true
+      ]
     },
     {
       "id": "x05",
-      "group": "联课活动个人表现最高成就奖项",
-      "groupSub": "INDIVIDUAL PERFORMANCE AWARDS HIGH ACHIEVERS IN CO-CURRICULAR ACTIVITIES",
-      "title": "金奖",
-      "subtitle": "Gold Award",
-      "revealMode": "one",
+      "section": "2026 成果汇报竞赛奖",
+      "sectionSub": "ANNUAL REPORT COMPETITIONS",
+      "group": "2026 成果汇报展-A组",
+      "groupSub": "ANNUAL REPORT PRESENTATION COMPETITIONS-GROUP A",
+      "groupNoNum": true,
+      "sectionNoList": true,
+      "title": "优秀奖",
+      "subtitle": "DISTINCTION AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "吴俊杰",
-          "cls": "高二乙班",
-          "sid": "24050",
-          "detail": "科学学会Science Society",
-          "photo": "P08.jpg"
+          "name": "科学学会",
+          "soc": "E03",
+          "photo": "T02.jpg",
+          "type": "team"
         },
         {
-          "name": "郑雅婷",
-          "cls": "高二丁班",
-          "sid": "24057",
-          "detail": "（个人无照片测试）"
+          "name": "辩论社",
+          "soc": "E04",
+          "photo": "T03.jpg",
+          "type": "team"
+        },
+        {
+          "name": "学长团",
+          "soc": "A01",
+          "photo": "T04.jpg",
+          "type": "team"
         }
-      ],
-      "groupNoNum": true
+      ]
     },
     {
       "id": "x06",
-      "group": "学生服务表现优异奖",
-      "groupSub": "EXCELLENT SERVICE AWARDS",
-      "title": "优秀服务奖",
-      "subtitle": "Excellent Service Award",
-      "revealMode": "all",
+      "section": "2026 成果汇报竞赛奖",
+      "sectionSub": "ANNUAL REPORT COMPETITIONS",
+      "group": "2026 成果汇报展-A组",
+      "groupSub": "ANNUAL REPORT PRESENTATION COMPETITIONS-GROUP A",
+      "groupNoNum": true,
+      "sectionNoList": true,
+      "title": "特优奖",
+      "subtitle": "OUTSTANDING  AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "刘子轩",
-          "cls": "高三甲班",
-          "sid": "24064",
-          "detail": "英文学会English Language Society",
-          "photo": "P09.jpg"
+          "name": "图书馆协会",
+          "soc": "A02",
+          "photo": "T05.jpg",
+          "type": "team"
         },
         {
-          "name": "蔡欣怡",
-          "cls": "初一甲班",
-          "sid": "24071",
-          "detail": "学长团Prefectorial Board",
-          "photo": "P10.jpg"
-        },
-        {
-          "name": "司马长风",
-          "cls": "初一乙班",
-          "sid": "24078",
-          "detail": "童军团Scouts",
-          "photo": "P11.jpg"
-        },
-        {
-          "name": "何文杰",
-          "cls": "初二甲班",
-          "sid": "24085",
-          "detail": "华乐团Chinese Orchestra",
-          "photo": "P12.jpg"
-        },
-        {
-          "name": "许佳琪",
-          "cls": "初二丙班",
-          "sid": "24092",
-          "detail": "图书馆协会Library Society",
-          "photo": "P13.jpg"
-        },
-        {
-          "name": "谢志明",
-          "cls": "初三乙班",
-          "sid": "24099",
-          "detail": "红新月会Red Crescent Society",
-          "photo": "P14.jpg"
-        },
-        {
-          "name": "周慧敏",
-          "cls": "高一甲班",
-          "sid": "24106",
-          "detail": "篮球队Basketball Team",
-          "photo": "P15.jpg"
-        },
-        {
-          "name": "叶国豪",
-          "cls": "高一丙班",
-          "sid": "24113",
-          "detail": "辩论社Debate Club",
-          "photo": "P16.jpg"
+          "name": "童军团",
+          "soc": "B01",
+          "photo": "T06.jpg",
+          "type": "team"
         }
       ]
     },
     {
       "id": "x07",
-      "group": "学生服务表现优异奖",
-      "groupSub": "EXCELLENT SERVICE AWARDS",
-      "title": "杰出服务奖",
-      "subtitle": "Outstanding Service Award",
-      "revealMode": "one",
+      "section": "2026 成果汇报竞赛奖",
+      "sectionSub": "ANNUAL REPORT COMPETITIONS",
+      "group": "2026 成果汇报展-B组",
+      "groupSub": "ANNUAL REPORT PRESENTATION COMPETITIONS-GROUP B",
+      "groupNoNum": true,
+      "sectionNoList": true,
+      "title": "优秀奖",
+      "subtitle": "DISTINCTION AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "梁思颖",
-          "cls": "高二乙班",
-          "sid": "24120",
-          "detail": "科学学会Science Society",
-          "photo": "P17.jpg"
+          "name": "红新月会",
+          "soc": "B02",
+          "photo": "T07.jpg",
+          "type": "team"
         },
         {
-          "name": "曾伟强",
-          "cls": "高二丁班",
-          "sid": "24127",
-          "detail": "华文学会Chinese Language Society",
-          "photo": "P18.jpg"
+          "name": "华乐团",
+          "soc": "C01",
+          "photo": "T08.jpg",
+          "type": "team"
         },
         {
-          "name": "罗晓彤",
-          "cls": "高三甲班",
-          "sid": "24134",
-          "detail": "",
-          "photo": "P19.jpg"
+          "name": "合唱团",
+          "soc": "C02",
+          "photo": "T09.jpg",
+          "type": "team"
+        },
+        {
+          "name": "二十四节令鼓队",
+          "soc": "C07",
+          "photo": "T01.jpg",
+          "type": "team"
         }
       ]
     },
     {
       "id": "x08",
-      "group": "最佳执委奖",
-      "groupSub": "THE BEST COMMITTEE",
-      "title": "最佳主席",
-      "subtitle": "Best President",
-      "revealMode": "nominee",
+      "section": "2026 成果汇报竞赛奖",
+      "sectionSub": "ANNUAL REPORT COMPETITIONS",
+      "group": "2026 成果汇报展-B组",
+      "groupSub": "ANNUAL REPORT PRESENTATION COMPETITIONS-GROUP B",
+      "groupNoNum": true,
+      "sectionNoList": true,
+      "title": "特优奖",
+      "subtitle": "OUTSTANDING  AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "杨子乐",
-          "cls": "初一甲班",
-          "sid": "24141",
-          "detail": "学长团Prefectorial Board",
-          "photo": "P20.jpg"
+          "name": "篮球队",
+          "soc": "D01",
+          "photo": "T02.jpg",
+          "type": "team"
         },
         {
-          "name": "邱嘉慧",
-          "cls": "初一乙班",
-          "sid": "24148",
-          "detail": "童军团Scouts",
-          "photo": "P21.jpg",
-          "win": true
-        },
-        {
-          "name": "方俊宏",
-          "cls": "初二甲班",
-          "sid": "24155",
-          "detail": "华乐团Chinese Orchestra",
-          "photo": "P22.jpg"
-        },
-        {
-          "name": "郭芷晴",
-          "cls": "初二丙班",
-          "sid": "24162",
-          "detail": "图书馆协会Library Society",
-          "photo": "P23.jpg"
+          "name": "华文学会",
+          "soc": "E01",
+          "photo": "T03.jpg",
+          "type": "team"
         }
       ]
     },
     {
       "id": "x09",
-      "group": "最佳执委奖",
-      "groupSub": "THE BEST COMMITTEE",
-      "title": "最佳秘书",
-      "subtitle": "Best Secretary",
-      "revealMode": "nominee",
+      "section": "2026 学生服务表现优异奖",
+      "sectionSub": "EXCELLENT SERVICE AWARDS",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "优秀服务奖",
+      "subtitle": "DISTINCTION SERVICE AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "苏建业",
+          "name": "陈小明",
+          "cls": "初一甲班",
+          "sid": "24001",
+          "soc": "A01",
+          "photo": "P01.jpg"
+        },
+        {
+          "name": "林小华",
+          "cls": "初二丁班",
+          "sid": "24008",
+          "soc": "A02",
+          "photo": "P02.jpg"
+        },
+        {
+          "name": "王美玲",
+          "cls": "高一丙班",
+          "sid": "24015",
+          "soc": "B01",
+          "photo": "P03.jpg"
+        },
+        {
+          "name": "欧阳志远",
+          "cls": "高三乙班",
+          "sid": "24022",
+          "soc": "B02",
+          "photo": "P04.jpg"
+        },
+        {
+          "name": "张伟",
+          "cls": "初二甲班",
+          "sid": "24029",
+          "soc": "C01",
+          "photo": "P05.jpg"
+        },
+        {
+          "name": "李娜",
+          "cls": "初三丁班",
+          "sid": "24036",
+          "soc": "C02",
+          "photo": "P06.jpg"
+        },
+        {
+          "name": "黄嘉欣",
+          "cls": "高二丙班",
+          "sid": "24043",
+          "soc": "C07",
+          "photo": "P07.jpg"
+        },
+        {
+          "name": "吴俊杰",
+          "cls": "初一乙班",
+          "sid": "24050",
+          "soc": "D01",
+          "photo": "P08.jpg"
+        },
+        {
+          "name": "郑雅婷",
+          "cls": "初三甲班",
+          "sid": "24057",
+          "soc": "E01",
+          "photo": "P09.jpg"
+        },
+        {
+          "name": "刘子轩",
+          "cls": "高一丁班",
+          "sid": "24064",
+          "soc": "E02",
+          "photo": "P10.jpg"
+        },
+        {
+          "name": "蔡欣怡",
+          "cls": "高三丙班",
+          "sid": "24071",
+          "soc": "E03",
+          "photo": "P11.jpg"
+        },
+        {
+          "name": "司马长风",
+          "cls": "初二乙班",
+          "sid": "24078",
+          "soc": "E04",
+          "photo": "P12.jpg"
+        },
+        {
+          "name": "何文杰",
+          "cls": "高一甲班",
+          "sid": "24085",
+          "soc": "A01",
+          "photo": "P13.jpg"
+        },
+        {
+          "name": "许佳琪",
+          "cls": "高二丁班",
+          "sid": "24092",
+          "soc": "A02",
+          "photo": "P14.jpg"
+        },
+        {
+          "name": "谢志明",
+          "cls": "初一丙班",
+          "sid": "24099",
+          "soc": "B01",
+          "photo": "P15.jpg"
+        },
+        {
+          "name": "周慧敏",
           "cls": "初三乙班",
-          "sid": "24169",
-          "detail": "红新月会Red Crescent Society",
+          "sid": "24106",
+          "soc": "B02",
+          "photo": "P16.jpg"
+        },
+        {
+          "name": "叶国豪",
+          "cls": "高二甲班",
+          "sid": "24113",
+          "soc": "C01",
+          "photo": "P17.jpg"
+        },
+        {
+          "name": "梁思颖",
+          "cls": "高三丁班",
+          "sid": "24120",
+          "soc": "C02",
+          "photo": "P18.jpg"
+        },
+        {
+          "name": "曾伟强",
+          "cls": "初二丙班",
+          "sid": "24127",
+          "soc": "C07",
+          "photo": "P19.jpg"
+        },
+        {
+          "name": "罗晓彤",
+          "cls": "高一乙班",
+          "sid": "24134",
+          "soc": "D01",
+          "photo": "P20.jpg"
+        },
+        {
+          "name": "杨子乐",
+          "cls": "高三甲班",
+          "sid": "24141",
+          "soc": "E01",
+          "photo": "P21.jpg"
+        },
+        {
+          "name": "邱嘉慧",
+          "cls": "初一丁班",
+          "sid": "24148",
+          "soc": "E02",
+          "photo": "P22.jpg"
+        },
+        {
+          "name": "方俊宏",
+          "cls": "初三丙班",
+          "sid": "24155",
+          "soc": "E03",
+          "photo": "P23.jpg"
+        },
+        {
+          "name": "郭芷晴",
+          "cls": "高二乙班",
+          "sid": "24162",
+          "soc": "E04",
           "photo": "P24.jpg"
         },
         {
-          "name": "江雨萱",
-          "cls": "高一甲班",
-          "sid": "24176",
-          "detail": "篮球队Basketball Team",
+          "name": "苏建业",
+          "cls": "初一甲班",
+          "sid": "24169",
+          "soc": "A01",
           "photo": "P25.jpg"
+        },
+        {
+          "name": "江雨萱",
+          "cls": "初二丁班",
+          "sid": "24176",
+          "soc": "A02",
+          "photo": "P26.jpg"
         },
         {
           "name": "潘浩然",
           "cls": "高一丙班",
           "sid": "24183",
-          "detail": "辩论社Debate Club",
-          "photo": "P26.jpg",
-          "win": true
+          "soc": "B01",
+          "photo": "P27.jpg"
+        },
+        {
+          "name": "孙佩琪",
+          "cls": "高三乙班",
+          "sid": "24190",
+          "soc": "B02",
+          "photo": "P28.jpg"
+        },
+        {
+          "name": "马振宇",
+          "cls": "初二甲班",
+          "sid": "24197",
+          "soc": "C01",
+          "photo": "P29.jpg"
+        },
+        {
+          "name": "冯安琪",
+          "cls": "初三丁班",
+          "sid": "24204",
+          "soc": "C02",
+          "photo": "P30.jpg"
+        },
+        {
+          "name": "陈小华",
+          "cls": "高二丙班",
+          "sid": "24211",
+          "soc": "C07",
+          "photo": "P01.jpg"
+        },
+        {
+          "name": "林美玲",
+          "cls": "初一乙班",
+          "sid": "24218",
+          "soc": "D01",
+          "photo": "P02.jpg"
+        },
+        {
+          "name": "王伟",
+          "cls": "初三甲班",
+          "sid": "24225",
+          "soc": "E01",
+          "photo": "P03.jpg"
+        },
+        {
+          "name": "张娜",
+          "cls": "高一丁班",
+          "sid": "24232",
+          "soc": "E02",
+          "photo": "P04.jpg"
+        },
+        {
+          "name": "李嘉欣",
+          "cls": "高三丙班",
+          "sid": "24239",
+          "soc": "E03",
+          "photo": "P05.jpg"
+        },
+        {
+          "name": "黄俊杰",
+          "cls": "初二乙班",
+          "sid": "24246",
+          "soc": "E04",
+          "photo": "P06.jpg"
+        },
+        {
+          "name": "吴雅婷",
+          "cls": "高一甲班",
+          "sid": "24253",
+          "soc": "A01",
+          "photo": "P07.jpg"
+        },
+        {
+          "name": "郑子轩",
+          "cls": "高二丁班",
+          "sid": "24260",
+          "soc": "A02",
+          "photo": "P08.jpg"
+        },
+        {
+          "name": "刘欣怡",
+          "cls": "初一丙班",
+          "sid": "24267",
+          "soc": "B01",
+          "photo": "P09.jpg"
+        },
+        {
+          "name": "蔡文杰",
+          "cls": "初三乙班",
+          "sid": "24274",
+          "soc": "B02",
+          "photo": "P10.jpg"
+        },
+        {
+          "name": "何佳琪",
+          "cls": "高二甲班",
+          "sid": "24281",
+          "soc": "C01",
+          "photo": "P11.jpg"
+        },
+        {
+          "name": "许志明",
+          "cls": "高三丁班",
+          "sid": "24288",
+          "soc": "C02",
+          "photo": "P12.jpg"
+        },
+        {
+          "name": "谢慧敏",
+          "cls": "初二丙班",
+          "sid": "24295",
+          "soc": "C07",
+          "photo": "P13.jpg"
+        },
+        {
+          "name": "周国豪",
+          "cls": "高一乙班",
+          "sid": "24302",
+          "soc": "D01",
+          "photo": "P14.jpg"
+        },
+        {
+          "name": "叶思颖",
+          "cls": "高三甲班",
+          "sid": "24309",
+          "soc": "E01",
+          "photo": "P15.jpg"
+        },
+        {
+          "name": "梁伟强",
+          "cls": "初一丁班",
+          "sid": "24316",
+          "soc": "E02",
+          "photo": "P16.jpg"
+        },
+        {
+          "name": "曾晓彤",
+          "cls": "初三丙班",
+          "sid": "24323",
+          "soc": "E03",
+          "photo": "P17.jpg"
+        },
+        {
+          "name": "罗子乐",
+          "cls": "高二乙班",
+          "sid": "24330",
+          "soc": "E04",
+          "photo": "P18.jpg"
+        },
+        {
+          "name": "杨嘉慧",
+          "cls": "初一甲班",
+          "sid": "24337",
+          "soc": "A01",
+          "photo": "P19.jpg"
+        },
+        {
+          "name": "邱小明",
+          "cls": "初二丁班",
+          "sid": "24344",
+          "soc": "A02",
+          "photo": "P20.jpg"
+        },
+        {
+          "name": "陈美玲",
+          "cls": "高一丙班",
+          "sid": "24351",
+          "soc": "B01",
+          "photo": "P21.jpg"
+        },
+        {
+          "name": "林伟",
+          "cls": "高三乙班",
+          "sid": "24358",
+          "soc": "B02",
+          "photo": "P22.jpg"
+        },
+        {
+          "name": "王娜",
+          "cls": "初二甲班",
+          "sid": "24365",
+          "soc": "C01",
+          "photo": "P23.jpg"
+        },
+        {
+          "name": "张嘉欣",
+          "cls": "初三丁班",
+          "sid": "24372",
+          "soc": "C02",
+          "photo": "P24.jpg"
+        },
+        {
+          "name": "李俊杰",
+          "cls": "高二丙班",
+          "sid": "24379",
+          "soc": "C07",
+          "photo": "P25.jpg"
+        },
+        {
+          "name": "黄雅婷",
+          "cls": "初一乙班",
+          "sid": "24386",
+          "soc": "D01",
+          "photo": "P26.jpg"
+        },
+        {
+          "name": "吴子轩",
+          "cls": "初三甲班",
+          "sid": "24393",
+          "soc": "E01",
+          "photo": "P27.jpg"
+        },
+        {
+          "name": "郑欣怡",
+          "cls": "高一丁班",
+          "sid": "24400",
+          "soc": "E02",
+          "photo": "P28.jpg"
+        },
+        {
+          "name": "刘文杰",
+          "cls": "高三丙班",
+          "sid": "24407",
+          "soc": "E03",
+          "photo": "P29.jpg"
+        },
+        {
+          "name": "蔡佳琪",
+          "cls": "初二乙班",
+          "sid": "24414",
+          "soc": "E04",
+          "photo": "P30.jpg"
+        },
+        {
+          "name": "何志明",
+          "cls": "高一甲班",
+          "sid": "24421",
+          "soc": "A01",
+          "photo": "P01.jpg"
+        },
+        {
+          "name": "许慧敏",
+          "cls": "高二丁班",
+          "sid": "24428",
+          "soc": "A02",
+          "photo": "P02.jpg"
+        },
+        {
+          "name": "谢国豪",
+          "cls": "初一丙班",
+          "sid": "24435",
+          "soc": "B01",
+          "photo": "P03.jpg"
+        },
+        {
+          "name": "周思颖",
+          "cls": "初三乙班",
+          "sid": "24442",
+          "soc": "B02",
+          "photo": "P04.jpg"
         }
       ]
     },
     {
       "id": "x10",
-      "group": "最佳执委奖",
-      "groupSub": "THE BEST COMMITTEE",
-      "title": "最佳财政",
-      "subtitle": "Best Treasurer",
-      "revealMode": "nominee",
+      "section": "2026 学生服务表现优异奖",
+      "sectionSub": "EXCELLENT SERVICE AWARDS",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "杰出服务奖",
+      "subtitle": "OUTSTANDING SERVICE AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "孙佩琪",
-          "cls": "高二乙班",
-          "sid": "24190",
-          "detail": "科学学会Science Society",
-          "photo": "P27.jpg",
-          "win": true
+          "name": "叶伟强",
+          "cls": "高二甲班",
+          "sid": "24449",
+          "soc": "C01",
+          "photo": "P05.jpg"
         },
         {
-          "name": "马振宇",
-          "cls": "高二丁班",
-          "sid": "24197",
-          "detail": "华文学会Chinese Language Society",
-          "photo": "P28.jpg"
+          "name": "梁晓彤",
+          "cls": "高三丁班",
+          "sid": "24456",
+          "soc": "C02",
+          "photo": "P06.jpg"
         },
         {
-          "name": "冯安琪",
+          "name": "曾子乐",
+          "cls": "初二丙班",
+          "sid": "24463",
+          "soc": "C07",
+          "photo": "P07.jpg"
+        },
+        {
+          "name": "罗嘉慧",
+          "cls": "高一乙班",
+          "sid": "24470",
+          "soc": "D01",
+          "photo": "P08.jpg"
+        },
+        {
+          "name": "杨小明",
           "cls": "高三甲班",
-          "sid": "24204",
-          "detail": "英文学会English Language Society",
-          "photo": "P29.jpg"
+          "sid": "24477",
+          "soc": "E01",
+          "photo": "P09.jpg"
+        },
+        {
+          "name": "邱小华",
+          "cls": "初一丁班",
+          "sid": "24484",
+          "soc": "E02",
+          "photo": "P10.jpg"
+        },
+        {
+          "name": "陈伟",
+          "cls": "初三丙班",
+          "sid": "24491",
+          "soc": "E03",
+          "photo": "P11.jpg"
+        },
+        {
+          "name": "林娜",
+          "cls": "高二乙班",
+          "sid": "24498",
+          "soc": "E04",
+          "photo": "P12.jpg"
+        },
+        {
+          "name": "王嘉欣",
+          "cls": "初一甲班",
+          "sid": "24505",
+          "soc": "A01",
+          "photo": "P13.jpg"
+        },
+        {
+          "name": "张俊杰",
+          "cls": "初二丁班",
+          "sid": "24512",
+          "soc": "A02",
+          "photo": "P14.jpg"
+        },
+        {
+          "name": "李雅婷",
+          "cls": "高一丙班",
+          "sid": "24519",
+          "soc": "B01",
+          "photo": "P15.jpg"
+        },
+        {
+          "name": "黄子轩",
+          "cls": "高三乙班",
+          "sid": "24526",
+          "soc": "B02",
+          "photo": "P16.jpg"
+        },
+        {
+          "name": "吴欣怡",
+          "cls": "初二甲班",
+          "sid": "24533",
+          "soc": "C01",
+          "photo": "P17.jpg"
+        },
+        {
+          "name": "郑文杰",
+          "cls": "初三丁班",
+          "sid": "24540",
+          "soc": "C02",
+          "photo": "P18.jpg"
+        },
+        {
+          "name": "刘佳琪",
+          "cls": "高二丙班",
+          "sid": "24547",
+          "soc": "C07",
+          "photo": "P19.jpg"
+        },
+        {
+          "name": "蔡志明",
+          "cls": "初一乙班",
+          "sid": "24554",
+          "soc": "D01",
+          "photo": "P20.jpg"
+        },
+        {
+          "name": "何慧敏",
+          "cls": "初三甲班",
+          "sid": "24561",
+          "soc": "E01",
+          "photo": "P21.jpg"
+        },
+        {
+          "name": "许国豪",
+          "cls": "高一丁班",
+          "sid": "24568",
+          "soc": "E02",
+          "photo": "P22.jpg"
+        },
+        {
+          "name": "谢思颖",
+          "cls": "高三丙班",
+          "sid": "24575",
+          "soc": "E03",
+          "photo": "P23.jpg"
+        },
+        {
+          "name": "周伟强",
+          "cls": "初二乙班",
+          "sid": "24582",
+          "soc": "E04",
+          "photo": "P24.jpg"
+        },
+        {
+          "name": "叶晓彤",
+          "cls": "高一甲班",
+          "sid": "24589",
+          "soc": "A01",
+          "photo": "P25.jpg"
         }
       ]
     },
     {
       "id": "x11",
+      "section": "2026 联课活动个人表现最高成就奖",
+      "sectionSub": "INDIVIDUAL PERFORMANCE AWARDS HIGH ACHIEVERS IN CO-CURRICULAR ACTIVITIES",
       "group": "",
       "groupSub": "",
-      "title": "最佳学会奖",
-      "subtitle": "Best Society Award",
-      "revealMode": "nominee",
+      "sectionNoList": true,
+      "title": "铜奖",
+      "subtitle": "BRONZE AWARDS",
+      "revealMode": "firstall",
       "winners": [
         {
-          "name": "红新月会",
-          "detail": "红新月会Red Crescent Society",
-          "type": "team",
-          "photo": "T06.jpg"
+          "name": "梁子乐",
+          "cls": "高二丁班",
+          "sid": "24596",
+          "soc": "A02",
+          "photo": "P26.jpg"
         },
         {
-          "name": "篮球队",
-          "detail": "篮球队Basketball Team",
-          "type": "team",
-          "photo": "T07.jpg",
-          "win": true
+          "name": "曾嘉慧",
+          "cls": "初一丙班",
+          "sid": "24603",
+          "soc": "B01",
+          "photo": "P27.jpg"
         },
         {
-          "name": "华文学会",
-          "detail": "华文学会Chinese Language Society",
-          "type": "team",
-          "photo": "T08.jpg"
+          "name": "罗小明",
+          "cls": "初三乙班",
+          "sid": "24610",
+          "soc": "B02",
+          "photo": "P28.jpg"
+        },
+        {
+          "name": "杨小华",
+          "cls": "高二甲班",
+          "sid": "24617",
+          "soc": "C01",
+          "photo": "P29.jpg"
+        },
+        {
+          "name": "邱美玲",
+          "cls": "高三丁班",
+          "sid": "24624",
+          "soc": "C02",
+          "photo": "P30.jpg"
         }
       ]
     },
     {
       "id": "x12",
+      "section": "2026 联课活动个人表现最高成就奖",
+      "sectionSub": "INDIVIDUAL PERFORMANCE AWARDS HIGH ACHIEVERS IN CO-CURRICULAR ACTIVITIES",
       "group": "",
       "groupSub": "",
-      "title": "校长特别奖",
-      "subtitle": "Principal’s Special Award",
+      "sectionNoList": true,
+      "title": "银奖",
+      "subtitle": "SILVER AWARDS",
+      "revealMode": "firstall",
+      "winners": [
+        {
+          "name": "陈娜",
+          "cls": "初二丙班",
+          "sid": "24631",
+          "soc": "C07",
+          "photo": "P01.jpg"
+        },
+        {
+          "name": "林嘉欣",
+          "cls": "高一乙班",
+          "sid": "24638",
+          "soc": "D01",
+          "photo": "P02.jpg"
+        },
+        {
+          "name": "王俊杰",
+          "cls": "高三甲班",
+          "sid": "24645",
+          "soc": "E01",
+          "photo": "P03.jpg"
+        },
+        {
+          "name": "张雅婷",
+          "cls": "初一丁班",
+          "sid": "24652",
+          "soc": "E02",
+          "photo": "P04.jpg"
+        }
+      ]
+    },
+    {
+      "id": "x13",
+      "section": "2026 联课活动个人表现最高成就奖",
+      "sectionSub": "INDIVIDUAL PERFORMANCE AWARDS HIGH ACHIEVERS IN CO-CURRICULAR ACTIVITIES",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "金奖",
+      "subtitle": "GOLD AWARDS",
+      "revealMode": "firstall",
+      "winners": [
+        {
+          "name": "李子轩",
+          "cls": "初三丙班",
+          "sid": "24659",
+          "soc": "E03",
+          "photo": "P05.jpg"
+        },
+        {
+          "name": "黄欣怡",
+          "cls": "高二乙班",
+          "sid": "24666",
+          "soc": "E04",
+          "photo": "P06.jpg"
+        },
+        {
+          "name": "吴文杰",
+          "cls": "初一甲班",
+          "sid": "24673",
+          "soc": "A01"
+        }
+      ]
+    },
+    {
+      "id": "x14",
+      "section": "2026 最佳执委奖",
+      "sectionSub": "THE BEST COMMITTEE OF THE YEAR",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "最佳事务",
+      "subtitle": "THE BEST GENERAL AFFAIRS",
+      "revealMode": "nominee",
+      "winners": [
+        {
+          "name": "郑佳琪",
+          "cls": "初二丁班",
+          "sid": "24680",
+          "soc": "A02",
+          "photo": "P08.jpg",
+          "win": true
+        },
+        {
+          "name": "刘志明",
+          "cls": "高一丙班",
+          "sid": "24687",
+          "soc": "B01",
+          "photo": "P09.jpg"
+        },
+        {
+          "name": "蔡慧敏",
+          "cls": "高三乙班",
+          "sid": "24694",
+          "soc": "B02",
+          "photo": "P10.jpg"
+        }
+      ]
+    },
+    {
+      "id": "x15",
+      "section": "2026 最佳执委奖",
+      "sectionSub": "THE BEST COMMITTEE OF THE YEAR",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "最佳查账",
+      "subtitle": "THE BEST AUDITOR",
+      "revealMode": "nominee",
+      "winners": [
+        {
+          "name": "何国豪",
+          "cls": "初二甲班",
+          "sid": "24701",
+          "soc": "C01",
+          "photo": "P11.jpg"
+        },
+        {
+          "name": "许思颖",
+          "cls": "初三丁班",
+          "sid": "24708",
+          "soc": "C02",
+          "photo": "P12.jpg"
+        },
+        {
+          "name": "谢伟强",
+          "cls": "高二丙班",
+          "sid": "24715",
+          "soc": "C07",
+          "photo": "P13.jpg",
+          "win": true
+        },
+        {
+          "name": "周晓彤",
+          "cls": "初一乙班",
+          "sid": "24722",
+          "soc": "D01",
+          "photo": "P14.jpg"
+        }
+      ]
+    },
+    {
+      "id": "x16",
+      "section": "2026 最佳执委奖",
+      "sectionSub": "THE BEST COMMITTEE OF THE YEAR",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "最佳财政",
+      "subtitle": "THE BEST TREASURER",
+      "revealMode": "nominee",
+      "winners": [
+        {
+          "name": "叶子乐",
+          "cls": "初三甲班",
+          "sid": "24729",
+          "soc": "E01",
+          "photo": "P15.jpg"
+        },
+        {
+          "name": "梁嘉慧",
+          "cls": "高一丁班",
+          "sid": "24736",
+          "soc": "E02",
+          "photo": "P16.jpg",
+          "win": true
+        },
+        {
+          "name": "曾小明",
+          "cls": "高三丙班",
+          "sid": "24743",
+          "soc": "E03",
+          "photo": "P17.jpg"
+        }
+      ]
+    },
+    {
+      "id": "x17",
+      "section": "2026 最佳执委奖",
+      "sectionSub": "THE BEST COMMITTEE OF THE YEAR",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "最佳秘书",
+      "subtitle": "THE BEST SECRETARY",
+      "revealMode": "nominee",
+      "winners": [
+        {
+          "name": "罗小华",
+          "cls": "初二乙班",
+          "sid": "24750",
+          "soc": "E04",
+          "photo": "P18.jpg"
+        },
+        {
+          "name": "杨美玲",
+          "cls": "高一甲班",
+          "sid": "24757",
+          "soc": "A01",
+          "photo": "P19.jpg"
+        },
+        {
+          "name": "邱伟",
+          "cls": "高二丁班",
+          "sid": "24764",
+          "soc": "A02",
+          "photo": "P20.jpg"
+        },
+        {
+          "name": "陈嘉欣",
+          "cls": "初一丙班",
+          "sid": "24771",
+          "soc": "B01",
+          "photo": "P21.jpg",
+          "win": true
+        },
+        {
+          "name": "林俊杰",
+          "cls": "初三乙班",
+          "sid": "24778",
+          "soc": "B02",
+          "photo": "P22.jpg"
+        }
+      ]
+    },
+    {
+      "id": "x18",
+      "section": "2026 最佳执委奖",
+      "sectionSub": "THE BEST COMMITTEE OF THE YEAR",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "最佳主席",
+      "subtitle": "THE BEST CHAIRMAN",
+      "revealMode": "nominee",
+      "winners": [
+        {
+          "name": "王雅婷",
+          "cls": "高二甲班",
+          "sid": "24785",
+          "soc": "C01",
+          "photo": "P23.jpg"
+        },
+        {
+          "name": "张子轩",
+          "cls": "高三丁班",
+          "sid": "24792",
+          "soc": "C02",
+          "photo": "P24.jpg"
+        },
+        {
+          "name": "李欣怡",
+          "cls": "初二丙班",
+          "sid": "24799",
+          "soc": "C07",
+          "photo": "P25.jpg"
+        },
+        {
+          "name": "黄文杰",
+          "cls": "高一乙班",
+          "sid": "24806",
+          "soc": "D01",
+          "photo": "P26.jpg"
+        },
+        {
+          "name": "吴佳琪",
+          "cls": "高三甲班",
+          "sid": "24813",
+          "soc": "E01",
+          "photo": "P27.jpg",
+          "win": true
+        }
+      ]
+    },
+    {
+      "id": "x19",
+      "section": "2026 团体表现优异奖",
+      "sectionSub": "",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "团体最佳进步奖",
+      "subtitle": "MOST IMPROVED SOCIETY AWARD",
       "revealMode": "one",
       "winners": [
         {
-          "name": "学生会",
-          "detail": "第 38 届 Student Council",
-          "type": "team",
-          "photo": "T09.jpg"
+          "name": "英文学会",
+          "soc": "E02",
+          "detail": "全年出席率提高 20%\n主办 3 场校内活动",
+          "photo": "T04.jpg",
+          "type": "team"
+        }
+      ]
+    },
+    {
+      "id": "x20",
+      "section": "2026 团体表现优异奖",
+      "sectionSub": "",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "优秀团体奖",
+      "subtitle": "DISTINCTION AWARDS",
+      "revealMode": "firstall",
+      "chunk": 5,
+      "winners": [
+        {
+          "name": "科学学会",
+          "soc": "E03",
+          "photo": "T05.jpg",
+          "type": "team"
         },
         {
-          "name": "陈小明",
-          "cls": "初一甲班",
-          "sid": "24001",
-          "detail": "学生会主席Student Council President",
+          "name": "辩论社",
+          "soc": "E04",
+          "photo": "T06.jpg",
+          "type": "team"
+        },
+        {
+          "name": "学长团",
+          "soc": "A01",
+          "photo": "T07.jpg",
+          "type": "team"
+        },
+        {
+          "name": "图书馆协会",
+          "soc": "A02",
+          "photo": "T08.jpg",
+          "type": "team"
+        },
+        {
+          "name": "童军团",
+          "soc": "B01",
+          "photo": "T09.jpg",
+          "type": "team"
+        },
+        {
+          "name": "红新月会",
+          "soc": "B02",
+          "photo": "T01.jpg",
+          "type": "team"
+        },
+        {
+          "name": "华乐团",
+          "soc": "C01",
+          "photo": "T02.jpg",
+          "type": "team"
+        },
+        {
+          "name": "合唱团",
+          "soc": "C02",
+          "photo": "T03.jpg",
+          "type": "team"
+        },
+        {
+          "name": "二十四节令鼓队",
+          "soc": "C07",
+          "photo": "T04.jpg",
+          "type": "team"
+        },
+        {
+          "name": "篮球队",
+          "soc": "D01",
+          "photo": "T05.jpg",
+          "type": "team"
+        },
+        {
+          "name": "华文学会",
+          "soc": "E01",
+          "photo": "T06.jpg",
+          "type": "team"
+        }
+      ]
+    },
+    {
+      "id": "x21",
+      "section": "2026 团体表现优异奖",
+      "sectionSub": "",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "杰出团体奖",
+      "subtitle": "OUTSTANDING CURRICULAR AWARD",
+      "revealMode": "firstall",
+      "chunk": 5,
+      "winners": [
+        {
+          "name": "英文学会",
+          "soc": "E02",
+          "photo": "T07.jpg",
+          "type": "team"
+        },
+        {
+          "name": "科学学会",
+          "soc": "E03",
+          "photo": "T08.jpg",
+          "type": "team"
+        },
+        {
+          "name": "辩论社",
+          "soc": "E04",
+          "photo": "T09.jpg",
+          "type": "team"
+        },
+        {
+          "name": "学长团",
+          "soc": "A01",
+          "photo": "T01.jpg",
+          "type": "team"
+        },
+        {
+          "name": "图书馆协会",
+          "soc": "A02",
+          "photo": "T02.jpg",
+          "type": "team"
+        },
+        {
+          "name": "童军团",
+          "soc": "B01",
+          "photo": "T03.jpg",
+          "type": "team"
+        },
+        {
+          "name": "红新月会",
+          "soc": "B02",
+          "photo": "T04.jpg",
+          "type": "team"
+        }
+      ]
+    },
+    {
+      "id": "x22",
+      "section": "2026 团体表现优异奖",
+      "sectionSub": "",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "团体飞跃奖",
+      "subtitle": "SPECIAL ACHIEVEMENT AWARD",
+      "revealMode": "one",
+      "winners": [
+        {
+          "name": "华乐团",
+          "soc": "C01",
+          "detail": "N01-备注.png",
+          "photo": "T05.jpg",
+          "type": "team"
+        }
+      ]
+    },
+    {
+      "id": "x23",
+      "section": "2026 团体表现优异奖",
+      "sectionSub": "",
+      "group": "",
+      "groupSub": "",
+      "sectionNoList": true,
+      "title": "团体最佳精神奖",
+      "subtitle": "BEST TEAM SPIRIT AWARD",
+      "revealMode": "one",
+      "winners": [
+        {
+          "name": "合唱团",
+          "soc": "C02",
+          "type": "team"
+        }
+      ]
+    },
+    {
+      "id": "x24",
+      "dept": "测试部门",
+      "deptSub": "Test Department",
+      "section": "2026 版式测试",
+      "sectionSub": "LAYOUT TEST",
+      "group": "2026 个人版式",
+      "groupSub": "INDIVIDUAL LAYOUT",
+      "title": "一次全部奖",
+      "subtitle": "All at Once",
+      "revealMode": "all",
+      "winners": [
+        {
+          "name": "郑志明",
+          "cls": "初一丁班",
+          "sid": "24820",
+          "soc": "E02",
+          "photo": "P28.jpg"
+        },
+        {
+          "name": "刘慧敏",
+          "cls": "初三丙班",
+          "sid": "24827",
+          "soc": "E03",
+          "photo": "P29.jpg"
+        },
+        {
+          "name": "蔡国豪",
+          "cls": "高二乙班",
+          "sid": "24834",
+          "soc": "E04",
           "photo": "P30.jpg"
+        },
+        {
+          "name": "何思颖",
+          "cls": "初一甲班",
+          "sid": "24841",
+          "soc": "A01",
+          "photo": "P01.jpg"
+        },
+        {
+          "name": "许伟强",
+          "cls": "初二丁班",
+          "sid": "24848",
+          "soc": "A02",
+          "photo": "P02.jpg"
+        },
+        {
+          "name": "谢晓彤",
+          "cls": "高一丙班",
+          "sid": "24855",
+          "soc": "B01",
+          "photo": "P03.jpg"
+        },
+        {
+          "name": "周子乐",
+          "cls": "高三乙班",
+          "sid": "24862",
+          "soc": "B02",
+          "photo": "P04.jpg"
+        },
+        {
+          "name": "叶嘉慧",
+          "cls": "初二甲班",
+          "sid": "24869",
+          "soc": "C01",
+          "photo": "P05.jpg"
+        }
+      ]
+    },
+    {
+      "id": "x25",
+      "dept": "测试部门",
+      "deptSub": "Test Department",
+      "section": "2026 版式测试",
+      "sectionSub": "LAYOUT TEST",
+      "group": "2026 个人版式",
+      "groupSub": "INDIVIDUAL LAYOUT",
+      "title": "学生证奖",
+      "subtitle": "Student ID Photo",
+      "revealMode": "one",
+      "winners": [
+        {
+          "name": "梁小明",
+          "cls": "初三丁班",
+          "sid": "24876",
+          "soc": "C02",
+          "photo": "S01-ID.jpg"
+        },
+        {
+          "name": "曾小华",
+          "cls": "高二丙班",
+          "sid": "24883",
+          "soc": "C07",
+          "photo": "S02-ID.jpg"
+        },
+        {
+          "name": "罗美玲",
+          "cls": "初一乙班",
+          "sid": "24890",
+          "soc": "D01",
+          "photo": "P08.jpg"
+        }
+      ]
+    },
+    {
+      "id": "x26",
+      "dept": "测试部门",
+      "deptSub": "Test Department",
+      "section": "2026 版式测试",
+      "sectionSub": "LAYOUT TEST",
+      "group": "2026 个人版式",
+      "groupSub": "INDIVIDUAL LAYOUT",
+      "title": "纯文字奖",
+      "subtitle": "Text Only",
+      "revealMode": "one",
+      "winners": [
+        {
+          "name": "杨伟",
+          "cls": "初三甲班",
+          "sid": "24897",
+          "soc": "E01"
+        },
+        {
+          "name": "邱娜",
+          "cls": "高一丁班",
+          "sid": "24904"
+        },
+        {
+          "name": "陈俊杰",
+          "cls": "高三丙班",
+          "sid": "24911",
+          "soc": "E03"
+        }
+      ]
+    },
+    {
+      "id": "x27",
+      "dept": "测试部门",
+      "deptSub": "Test Department",
+      "section": "2026 版式测试",
+      "sectionSub": "LAYOUT TEST",
+      "group": "2026 个人版式",
+      "groupSub": "INDIVIDUAL LAYOUT",
+      "title": "个人备注奖",
+      "subtitle": "With Note",
+      "revealMode": "one",
+      "winners": [
+        {
+          "name": "林雅婷",
+          "cls": "初二乙班",
+          "sid": "24918",
+          "soc": "E04",
+          "detail": "全国中学生科学研究比赛金奖\n校内科学展总策划",
+          "photo": "P12.jpg"
+        }
+      ]
+    },
+    {
+      "id": "x28",
+      "dept": "测试部门",
+      "deptSub": "Test Department",
+      "section": "2026 版式测试",
+      "sectionSub": "LAYOUT TEST",
+      "group": "2026 混合版式",
+      "groupSub": "MIXED LAYOUT",
+      "title": "团体和个人混排奖",
+      "subtitle": "Team and Individual",
+      "revealMode": "one",
+      "winners": [
+        {
+          "name": "二十四节令鼓队",
+          "soc": "C07",
+          "photo": "T07.jpg",
+          "type": "team"
+        },
+        {
+          "name": "王子轩",
+          "cls": "高一甲班",
+          "sid": "24925",
+          "soc": "A01",
+          "photo": "P13.jpg"
         }
       ]
     }

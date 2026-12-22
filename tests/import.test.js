@@ -17,6 +17,11 @@ test('备注写图片文件名：当备注图片，不盖掉照片', () => {
   const [a] = C.importText(tab([['奖项', '姓名', '照片', '备注'], ['奖', '测试甲', '007.jpg', '007-备注.jpg']]));
   assert.deepEqual(a.winners, [{ name: '测试甲', detail: '007-备注.jpg', photo: '007.jpg' }]);
 });
+test('照片栏空着或没有照片栏：备注的图片照样是备注图片（维护者 2026-12-22）', () => {
+  assert.deepEqual(C.importText(tab([['奖项', '姓名', '照片', '备注'], ['奖', '测试甲', '', '007-备注.jpg'], ['奖', '测试乙', '', '文字备注'], ['奖', '测试丙', '003.jpg', '']]))[0].winners,
+    [{ name: '测试甲', detail: '007-备注.jpg' }, { name: '测试乙', detail: '文字备注' }, { name: '测试丙', photo: '003.jpg' }]);
+  assert.deepEqual(C.importText(tab([['奖项', '姓名', '备注'], ['奖', '测试甲', '007-备注.jpg']]))[0].winners, [{ name: '测试甲', detail: '007-备注.jpg' }]);
+});
 test('多行备注（Excel 格子里有换行）不会拆成两位', () => {
   const [a] = C.importText('奖项\t姓名\t备注\n奖\t测试甲\t"第一行\n第二行"\n奖\t测试乙\t');
   assert.deepEqual(a.winners, [{ name: '测试甲', detail: '第一行\n第二行' }, { name: '测试乙' }]);
