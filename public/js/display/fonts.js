@@ -1,5 +1,5 @@
 /*
- * 大屏 · 自定义字体：把「奖项编辑」里设的中文字体 + 英文 / 数字字体套用到所有文字。
+ * 大屏 · 自定义字体：把「系统设定」里设的中文字体 + 英文 / 数字字体套用到所有文字。
  * 提供：applyFonts(event)
  * 需要：shared/fonts.js（fontFamily）、stage.js（KEY）、render.js（relayout，字宽变了要重排）
  */

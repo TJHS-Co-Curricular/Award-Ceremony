@@ -12,8 +12,11 @@ function loadDraft() {
 }
 function setDirty(d) {
   dirty = d;
-  $("dirtyTxt").textContent = d ? "● 有未保存的修改" : "已保存";
-  $("dirtyTxt").className = d ? "dirty" : "muted";
+  // 「奖项编辑」和「系统设定」各有一条保存列，改的是同一份草稿
+  for (const x of document.querySelectorAll(".dirtyTxt")) {
+    x.textContent = d ? "● 有未保存的修改" : "已保存";
+    x.className = "dirtyTxt " + (d ? "dirty" : "muted");
+  }
 }
 const IS_PHOTO = (x) => /\.(jpe?g|png|webp|gif)$/i.test(x);
 const WIN_MARK = /^(得主|winner|★|🏆)$/i,
@@ -525,10 +528,10 @@ $("dsortApply").onclick = () => {
   renderEditor();
   toast("已按部门重排，记得按「保存到服务器」");
 };
-$("bRevert").onclick = () => {
+for (const b of document.querySelectorAll(".bRevert")) b.onclick = () => {
   if (!dirty || confirm("放弃所有未保存的修改？")) loadDraft();
 };
-$("bSave").onclick = async () => {
+for (const b of document.querySelectorAll(".bSave")) b.onclick = async () => {
   const live = V.state.mode === "title" || V.state.mode === "reveal";
   if (live && !confirm("颁奖正在进行中，保存会立即影响现场画面。继续？"))
     return;

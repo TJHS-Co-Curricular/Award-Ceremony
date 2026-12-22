@@ -18,7 +18,7 @@ for (const b of document.querySelectorAll(".tabs button"))
   b.onclick = () => {
     for (const x of document.querySelectorAll(".tabs button"))
       x.classList.toggle("on", x === b);
-    for (const t of ["live", "edit", "export", "ebook", "poster", "fx", "check"])
+    for (const t of ["live", "edit", "export", "ebook", "poster", "fx", "check", "setup"])
       $(t).classList.toggle("hidden", b.dataset.tab !== t);
     if (b.dataset.tab === "export") exOpen();
     if (b.dataset.tab === "ebook") ebTabOpen();
@@ -26,7 +26,7 @@ for (const b of document.querySelectorAll(".tabs button"))
     if (b.dataset.tab === "poster") poOpen();
     if (b.dataset.tab === "fx") fxOpen();
     else fxClose();
-    if (b.dataset.tab === "edit") {
+    if (b.dataset.tab === "edit" || b.dataset.tab === "setup") {
       refreshPhotos();
       refreshFonts();
     }

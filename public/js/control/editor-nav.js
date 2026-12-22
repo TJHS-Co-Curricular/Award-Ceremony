@@ -23,7 +23,7 @@ function enavRender() {
   const L = draft.awards;
   $('enavCount').textContent = L.length;
   box.replaceChildren(el('div', { class: 'aitem', onclick: () => { $('emain').scrollTop = 0; } },
-    el('div', { class: 't' }, el('span', {}, '活动资料 · 批量导入 · 照片'))));
+    el('div', { class: 't' }, el('span', {}, '批量导入 · 导出成 Excel'))));
   const head = (cls, text, sub, i) => el('div', { class: 'ghead' + cls, onclick: () => enavGo(i), title: '跳到这一组的第一个奖项' },
     el('span', { class: 'gt' }, text, sub ? el('small', {}, sub) : null));
   L.forEach((a, i) => {

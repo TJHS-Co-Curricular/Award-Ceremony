@@ -85,7 +85,7 @@ function ckCollect(awards, photos, files, EB) {
     for (const [s, ns] of map) socRows.push([s, `${ns.length} 位：${ns.slice(0, 6).join('、')}${ns.length > 6 ? '…' : ''}`]);
   }
   const L = socL();   // 名单第 4 栏的名称（默认学会）
-  add(L + '查不到', SOC.length ? `名单「${L}」栏写的编号 / 名字，在${L}对照表里找不到（大屏、图片导出不显示）。到「奖项编辑 → ${L}对照表」补上。` : `还没有${L}对照表：${L}栏照原文拆成中文、英文两行，不用检查。`, socRows, SOC.length ? L + '都查得到' : '没有对照表，不用检查');
+  add(L + '查不到', SOC.length ? `名单「${L}」栏写的编号 / 名字，在${L}对照表里找不到（大屏、图片导出不显示）。到「系统设定 → ${L}对照表」补上。` : `还没有${L}对照表：${L}栏照原文拆成中文、英文两行，不用检查。`, socRows, SOC.length ? L + '都查得到' : '没有对照表，不用检查');
 
   // 7 没有得奖者
   add('没有得奖者的奖项', '现场按到这个奖项时，大屏只有标题、没有名字。', awards.filter(a => !a.winners.length).map(a => [ckWhere(a) || '（没写奖项名）', '']), '每个奖项都有得奖者');
@@ -105,7 +105,7 @@ function ckMore(out, awards, ev, fonts, xs, po) {
   want(ev.fontTitle, '活动资料 · 中文字体'); want(ev.fontText, '活动资料 · 英文 / 数字字体');
   for (const [k, e] of Object.entries(xs?.elems || {})) want(e?.font, '图片导出 · ' + ((EX_ELEMS.find(x => x[0] === k) || [])[1] || k));
   want(po?.font, '海报 · 标题字体');
-  add('字体文件找不到', '设置里指定的字体文件不在 data/fonts/：大屏、导出会改用默认字体。到「奖项编辑 → 字体」重新上传，或改用系统字体。',
+  add('字体文件找不到', '设置里指定的字体文件不在 data/fonts/：大屏、导出会改用默认字体。到「系统设定 → 字体」重新上传，或改用系统字体。',
     [...need].map(([f, w]) => [f, [...new Set(w)].join('、')]), '指定的字体文件都在');
   // 10 海报：选了、但名单里已经没有的奖项（例：删掉了奖项）
   const ids = new Set(awards.map(a => a.id)), lost = [];
@@ -120,7 +120,7 @@ function ckShow(list) {
   const bad = list.filter(x => x.rows.length);
   $('ckSum').textContent = bad.length ? `${bad.length} 项要看一下（共 ${bad.reduce((t, x) => t + x.rows.length, 0)} 条）` : '全部通过';
   $('ckSum').className = bad.length ? 'dirty' : 'muted';
-  $('ckNote').textContent = '只把问题列出来，不会改名单或文件。改好以后按「重新检查」。' + (dirty ? '　⚠ 奖项编辑里有没保存的修改：这里查的是已保存的名单。' : '');
+  $('ckNote').textContent = '只把问题列出来，不会改名单或文件。改好以后按「重新检查」。' + (dirty ? '　⚠ 有没保存的修改：这里查的是已保存的名单。' : '');
   $('ckList').replaceChildren(...list.map(x => el('section', { class: 'ck' + (x.rows.length ? ' bad' : ' ok') },
     el('h3', {}, el('span', { class: 'ckmark' }, x.rows.length ? '⚠' : '✓'), x.rows.length ? x.title : x.title.replace(/(找不到|查不到)$/, ''), el('span', { class: 'muted' }, x.rows.length ? `　${x.rows.length} 条` : `　${x.okText}`)),
     x.rows.length || x.title === '奖项名素材' || (x.title === socL() + '查不到' && !SOC.length) ? el('p', { class: 'muted' }, x.tip) : null,

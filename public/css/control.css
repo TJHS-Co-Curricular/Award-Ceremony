@@ -62,7 +62,7 @@ header.top .side > button{padding:6px 10px;white-space:nowrap}
 /* 窗口窄时：分页移到第二行、占满宽度 */
 @media (max-width:1180px){
   header.top{grid-template-columns:minmax(0,1fr) auto}
-  header.top .tabs{grid-column:1 / -1;grid-row:2;justify-content:center}
+  header.top .tabs{grid-column:1 / -1;grid-row:2;justify-content:center;flex-wrap:wrap;min-width:0}
   header.top .tabs button{flex:1}
 }
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-right:6px;vertical-align:1px}
@@ -190,7 +190,7 @@ body.privacy .secret:hover,body.privacy .secret:focus{filter:none}
 .gstate{padding:8px 10px;border-radius:6px;background:#0c0e12;border:1px solid var(--line);margin-bottom:8px;font-size:13px}
 
 /* ===== 图片导出分页 ===== */
-#export,#ebook,#poster,#fx,#check{height:100%;overflow:auto;padding:18px}   /* 每页自己卷动，上面的分页列不动 */
+#export,#ebook,#poster,#fx,#check,#setup{height:100%;overflow:auto;padding:18px}   /* 每页自己卷动，上面的分页列不动 */
 .xwrap{max-width:1700px;margin:0 auto}
 .xl{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .xgrid{display:grid;grid-template-columns:minmax(440px,560px) minmax(0,1fr);gap:16px;align-items:start}
@@ -221,10 +221,11 @@ table.xt tr.off td:not(:first-child){opacity:.35}
 .ewrap{max-width:1100px;margin:0 auto}
 .ebar{position:sticky;top:-18px;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:14px}
 .ebar .grow{flex:1}
+.ebar button,.ebar .dirtyTxt{white-space:nowrap}
 #dsortList{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-width:520px}
 #dsortList .dsr{display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-left:3px solid var(--info);border-radius:4px;background:var(--panel2)}
 #dsortList .dsr span:first-of-type{flex:1;font-weight:700}#dsortList .dsr button{padding:2px 8px}
-#bSave{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.bSave{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
 .dirty{color:var(--warn)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label.f{display:block}
@@ -259,6 +260,7 @@ code{background:#0c0e12;border:1px solid var(--line);padding:0 5px;border-radius
   #live{grid-template-columns:1fr;height:auto}
   #live>section{border-right:0;border-bottom:1px solid var(--line);overflow:visible}
   #edit{grid-template-columns:1fr;height:auto}
+  .ebar{flex-wrap:wrap}
   #eside{display:none}
   main{overflow:auto}
   .bigrow{grid-template-columns:1fr 1fr}

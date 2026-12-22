@@ -35,7 +35,7 @@
 <div id="app" class="hidden">
   <header class="top">
     <div class="brand"><h1 id="hTitle">颁奖控制台 <span id="hVer"></span></h1><small id="hSub"></small></div>
-    <nav class="tabs"><button data-tab="live" class="on">现场控制</button><button data-tab="edit">奖项编辑</button><button data-tab="export">图片导出</button><button data-tab="ebook">电子书</button><button data-tab="poster">海报导出</button><button data-tab="fx">效果控制</button><button data-tab="check">会前检查</button></nav>
+    <nav class="tabs"><button data-tab="live" class="on">现场控制</button><button data-tab="edit">奖项编辑</button><button data-tab="export">图片导出</button><button data-tab="ebook">电子书</button><button data-tab="poster">海报导出</button><button data-tab="fx">效果控制</button><button data-tab="check">会前检查</button><button data-tab="setup">系统设定</button></nav>
     <div class="side">
       <div class="status">
         <span class="tag conn"><span class="dot" id="connDot"></span><span id="connTxt">未连接</span></span>
@@ -160,7 +160,7 @@
               <div class="head"><b style="flex:1">文字样式</b><button id="bExPreset" style="padding:4px 9px;font-size:12px">恢复默认样式</button></div>
               <table class="xt"><thead><tr><th>项目</th><th>字号 pt</th><th>颜色</th><th>粗 / 斜</th><th>字距 em</th><th>字体</th></tr></thead><tbody id="exElems"></tbody></table>
               <datalist id="exFontList"></datalist>
-              <p class="help">字号单位 pt，和 PowerPoint 16:9 投影片一样，任何导出尺寸都等比例；放不下时自动缩小。字体留空 = 跟随「奖项编辑」里的中文 / 英文字体；也可以填系统字体名称，或选上传过的字体（file:…）。团体图按固定比例换算字号。</p>
+              <p class="help">字号单位 pt，和 PowerPoint 16:9 投影片一样，任何导出尺寸都等比例；放不下时自动缩小。字体留空 = 跟随「系统设定」里的中文 / 英文字体；也可以填系统字体名称，或选上传过的字体（file:…）。团体图按固定比例换算字号。</p>
             </div>
             <div class="ecard">
               <div class="head"><b style="flex:1">个人图</b></div>
@@ -234,8 +234,8 @@
               <div id="ebPaperWarn" class="hidden" style="font-size:12px;color:var(--warn);margin:-2px 0 6px 138px">⚠ 这个颜色不深不浅，字可能看不清楚；建议选更浅（用深色字）或更深（自动改用浅色字）的颜色</div>
               <label class="xr" title="活动名称上面一行小字，例：学校名称；留空 = 没有">封面小标题 <input id="eb_coverKicker" maxlength="60" placeholder="例：循人中学（留空 = 没有）"><span></span></label>
               <label class="xr">封面副标题 <input id="eb_coverSub" maxlength="40" placeholder="颁奖纪念特刊"><span></span></label>
-              <label class="xr" title="「奖项编辑」里活动的副标题（例：英文名称）">显示活动副标题 <input type="checkbox" id="eb_coverEvSub" style="width:auto;justify-self:start"><span></span></label>
-              <label class="xr" title="「奖项编辑」里的日期 · 时间 · 地点那一行">显示日期时间地点 <input type="checkbox" id="eb_coverInfo" style="width:auto;justify-self:start"><span></span></label>
+              <label class="xr" title="「系统设定」里活动的副标题（例：英文名称）">显示活动副标题 <input type="checkbox" id="eb_coverEvSub" style="width:auto;justify-self:start"><span></span></label>
+              <label class="xr" title="「系统设定」里的日期 · 时间 · 地点那一行">显示日期时间地点 <input type="checkbox" id="eb_coverInfo" style="width:auto;justify-self:start"><span></span></label>
               <label class="xr">标题位置 <select id="eb_titlePos"><option value="mid">中间（默认）</option><option value="top">上方</option><option value="bottom">下方</option></select><span></span></label>
               <label class="xr" title="正数往下，负数往上（页面高度的 %）">标题上下微调 <input type="range" id="eb_titleY" min="-40" max="40" step="1"><span id="eb_titleYV"></span></label>
               <label class="xr" title="活动名称开头是年份时，封面上年份自己一行（2026 / 联课表扬大会）；只管封面">封面年份单独一行 <input type="checkbox" id="eb_coverYear" style="width:auto;justify-self:start"><span></span></label>
@@ -349,7 +349,7 @@
               <label class="xr" title="分段版式每个奖项后面的半透明底框；0 = 只有金色边框">底框深浅 <input type="range" id="po_panelA" min="0" max="80" step="5"><span id="po_panelAV"></span></label>
               <label class="xr">标题颜色 <input type="color" id="po_color" style="width:48px;height:28px;padding:1px"><span></span></label>
               <label class="xr">标题大小 <input type="range" id="po_titleK" min="40" max="200" step="5"><span id="po_titleKV"></span></label>
-              <label class="xr">标题字体 <input id="po_font" list="poFontList" placeholder="留空 = 跟奖项编辑的中文字体"><span></span></label>
+              <label class="xr">标题字体 <input id="po_font" list="poFontList" placeholder="留空 = 跟系统设定的中文字体"><span></span></label>
               <datalist id="poFontList"></datalist>
               <label class="xr">背景图片 <span style="display:flex;gap:6px;align-items:center"><input type="file" id="poBgFile" accept="image/*" style="width:auto"><button id="bPoBgDel">移除</button></span><span></span></label>
               <p class="help">背景：<span id="poBgInfo"></span>。按比例铺满（多出来的裁掉）。卡片的样子在「图片导出」分页调。</p>
@@ -448,15 +448,43 @@
           <button id="bAdd">＋ 新增奖项</button>
           <button id="bDeptSort" title="按所属部门把奖项重新排在一起（现场揭晓顺序也跟着变）">部门排序</button>
           <span class="grow"></span>
-          <span id="dirtyTxt" class="muted">已保存</span>
-          <button id="bRevert">放弃修改</button>
-          <button id="bSave">保存到服务器</button>
+          <span class="dirtyTxt muted">已保存</span>
+          <button class="bRevert">放弃修改</button>
+          <button class="bSave">保存到服务器</button>
         </div>
         <!-- 部门排序（js/control/editor.js 的 dsortOpen()，用户定 2026-11-23） -->
         <div id="dsort" class="ecard hidden">
           <b>部门排序</b> <span class="muted" style="font-size:12px">用 ↑ ↓ 排好部门的先后，按「照这个顺序重排奖项」：同一部门的奖项排在一起，部门里面的奖项先后不变。现场揭晓顺序也会跟着变；排好后按「保存到服务器」才生效。</span>
           <div id="dsortList"></div>
           <div style="display:flex;gap:8px;margin-top:8px"><button id="dsortApply">照这个顺序重排奖项</button><button id="dsortClose">取消</button></div>
+        </div>
+
+        <details>
+          <summary>从 Excel / Google Sheets 批量导入</summary>
+          <p class="help">在表格里选中并复制，直接粘贴到下面（也支持 CSV）。可选列（需要表头）：<code>大类</code> <code>大类英文</code> <code>分类</code> <code>分类英文</code> <code>副标题</code> <code>分类编号</code> <code>大类列出分类</code> <code>大类编号</code>（填 显示 / 不显示、列出 / 不列；空着 = 显示）<code>揭晓方式</code>（填 逐一揭晓 / 先一后全 / 一次全部揭晓 / 入围揭晓，同一奖项填一行就行；空着就自动判断；先一后全要分组就加数字，例：<code>先一后全 每5位一组</code>）（例子见项目的 <code>docs/Example.xlsx</code>）；奖项名称、大类、分类写成「中文English」会自动拆开。列顺序：<code>奖项名称</code> <code><span class="socL">学会</span></code> <code>姓名</code> <code>班级</code> <code>学号</code> <code>照片文件名</code> <code>备注</code> <code>类型</code> <code>得主</code>（<span class="socL">学会</span>可空，写成「中文English」导出图片时分两行；姓名之后都可空；类型填「团体」即为团体大合照，团体的姓名可以留空、只填<span class="socL">学会</span>（用<span class="socL">学会</span>名称当名字）；得主列填「得主 / 是」的奖项自动设为入围揭晓）。第一行如果是表头（含「奖项」「姓名」），会按表头名称对应列，列顺序可以不同；同名奖项会合并。</p>
+          <textarea id="importTxt" rows="7" placeholder="奖项	姓名	班级	学号	照片&#10;学业优异奖	陈小明	高一甲班	10001	001.jpg&#10;学业优异奖	林小华	高二乙班	10002	002.jpg&#10;最佳服务奖	王小美	高三丙班	10003"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button id="bImportAppend">追加到现有奖项</button>
+            <button id="bImportReplace">替换全部奖项</button>
+            <button id="bExportXlsx" title="按上面的列导出目前「奖项编辑」里的全部奖项（含还没保存的修改），文件复制后贴回这里就能还原" style="margin-left:auto">导出成 Excel</button>
+          </div>
+        </details>
+
+        <div id="elist"></div>
+        <p class="help">获奖者每行一位，格式：<code>姓名 | 班级 | 学号 | <span class="socL">学会</span> | 照片文件名 | 备注 | 类型 | 得主</code>（「入围揭晓」的奖项在得主那一行写 <code>得主</code>；姓名之后都可省略；照片按扩展名识别、类型写 <code>团体</code> 或 <code>个人</code>，都可放在任意位置）。个人照统一拍成 <b>3:2 横幅、人站在右边</b>，左边留给大屏叠字；<b>团体</b>（大合照）照片居中、名字在照片下面。照片放在服务器的 <code>data/photos/</code> 文件夹，建议用编号命名（如 <code>001.jpg</code>）避免文件名泄露名字。</p>
+      </div>
+      </div>
+    </div>
+
+    <!-- 系统设定：设好就很少动的东西（维护者 2026-12-22 从奖项编辑分出来）；活动资料和字体在同一份草稿（editor.js 的 draft）里 -->
+    <div id="setup" class="hidden">
+      <div class="ewrap">
+        <div class="ebar">
+          <span class="muted" style="font-size:12px">活动资料、字体和「奖项编辑」一起保存；对照表、照片各有自己的按钮</span>
+          <span class="grow"></span>
+          <span class="dirtyTxt muted">已保存</span>
+          <button class="bRevert">放弃修改</button>
+          <button class="bSave">保存到服务器</button>
         </div>
 
         <div class="ecard">
@@ -476,7 +504,11 @@
           <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);cursor:pointer"><input type="checkbox" id="evInfoOn" style="width:auto"> 大屏待机画面显示日期 / 时间 / 地点（不勾 = 只显示活动名称；导出影片 / 图片另外选）</label>
           <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);cursor:pointer"><input type="checkbox" id="evGroupIntro" style="width:auto"> 进入新的大类 / 分类时，先显示「大类」画面（列出里面的分类）/「分类标题」画面（列出该分类的奖项），再公布第一个奖项</label>
           <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:var(--muted);cursor:pointer"><input type="checkbox" id="evPhotoKicker" style="width:auto"> 合影画面显示上方的「合 影 留 念」小字</label>
-          <div class="grid2" style="margin-top:12px">
+        </div>
+
+        <div class="ecard">
+          <b style="display:block;margin-bottom:10px">字体</b>
+          <div class="grid2">
             <label class="f"><span>中文字体（所有中文字，例如 华文楷体）</span><div style="display:flex;gap:6px"><select id="fTitleSel" style="width:auto;max-width:55%"></select><input id="fTitleName" placeholder="系统字体名称，例如 华文楷体 / KaiTi"></div></label>
             <label class="f"><span>英文 / 数字字体（所有英文字母和数字，例如 Aptos Display）</span><div style="display:flex;gap:6px"><select id="fTextSel" style="width:auto;max-width:55%"></select><input id="fTextName" placeholder="系统字体名称，例如 Aptos Display / Times New Roman"></div></label>
           </div>
@@ -489,17 +521,6 @@
             <div id="fpvX" style="font-size:18px;color:var(--muted);letter-spacing:.06em;margin-top:4px">张伟 · 初一甲班 · S3C3 · 20356 · 学长团 Prefectorial Board</div>
           </div>
         </div>
-
-        <details>
-          <summary>从 Excel / Google Sheets 批量导入</summary>
-          <p class="help">在表格里选中并复制，直接粘贴到下面（也支持 CSV）。可选列（需要表头）：<code>大类</code> <code>大类英文</code> <code>分类</code> <code>分类英文</code> <code>副标题</code> <code>分类编号</code> <code>大类列出分类</code> <code>大类编号</code>（填 显示 / 不显示、列出 / 不列；空着 = 显示）<code>揭晓方式</code>（填 逐一揭晓 / 先一后全 / 一次全部揭晓 / 入围揭晓，同一奖项填一行就行；空着就自动判断；先一后全要分组就加数字，例：<code>先一后全 每5位一组</code>）（例子见项目的 <code>docs/Example.xlsx</code>）；奖项名称、大类、分类写成「中文English」会自动拆开。列顺序：<code>奖项名称</code> <code><span class="socL">学会</span></code> <code>姓名</code> <code>班级</code> <code>学号</code> <code>照片文件名</code> <code>备注</code> <code>类型</code> <code>得主</code>（<span class="socL">学会</span>可空，写成「中文English」导出图片时分两行；姓名之后都可空；类型填「团体」即为团体大合照，团体的姓名可以留空、只填<span class="socL">学会</span>（用<span class="socL">学会</span>名称当名字）；得主列填「得主 / 是」的奖项自动设为入围揭晓）。第一行如果是表头（含「奖项」「姓名」），会按表头名称对应列，列顺序可以不同；同名奖项会合并。</p>
-          <textarea id="importTxt" rows="7" placeholder="奖项	姓名	班级	学号	照片&#10;学业优异奖	陈小明	高一甲班	10001	001.jpg&#10;学业优异奖	林小华	高二乙班	10002	002.jpg&#10;最佳服务奖	王小美	高三丙班	10003"></textarea>
-          <div style="display:flex;gap:8px;margin-top:8px">
-            <button id="bImportAppend">追加到现有奖项</button>
-            <button id="bImportReplace">替换全部奖项</button>
-            <button id="bExportXlsx" title="按上面的列导出目前「奖项编辑」里的全部奖项（含还没保存的修改），文件复制后贴回这里就能还原" style="margin-left:auto">导出成 Excel</button>
-          </div>
-        </details>
 
         <details>
           <summary><span class="socL">学会</span>对照表（<span id="socCnt">0</span> 个）</summary>
@@ -515,10 +536,6 @@
           <p class="help" style="margin:0">把名单里的大照片缩小成长边 2560 像素的 JPEG，存到 <code>data/photos/_cache/</code>（原图不动）。大屏揭晓时下载更快、更省内存。换了原图会自动失效，需要再压缩一次。</p>
           <div class="autobar" style="margin-top:8px"><i id="optBar"></i></div>
         </div>
-
-        <div id="elist"></div>
-        <p class="help">获奖者每行一位，格式：<code>姓名 | 班级 | 学号 | <span class="socL">学会</span> | 照片文件名 | 备注 | 类型 | 得主</code>（「入围揭晓」的奖项在得主那一行写 <code>得主</code>；姓名之后都可省略；照片按扩展名识别、类型写 <code>团体</code> 或 <code>个人</code>，都可放在任意位置）。个人照统一拍成 <b>3:2 横幅、人站在右边</b>，左边留给大屏叠字；<b>团体</b>（大合照）照片居中、名字在照片下面。照片放在服务器的 <code>data/photos/</code> 文件夹，建议用编号命名（如 <code>001.jpg</code>）避免文件名泄露名字。</p>
-      </div>
       </div>
     </div>
   </main>
