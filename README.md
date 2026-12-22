@@ -511,7 +511,8 @@ public/                  网页
   js/guest/                嘉宾揭晓页（手机）
   js/shared/               共用：字体、二维码、ZIP、金色闪光光点（sparkle.js）
 start.bat                Windows 一键启动（源码版，需要 Node.js）
-build.bat                双击编译便携版 exe
+build.bat                双击编译便携版 exe（先跑自动测试，没通过就不编译）
+tests/                   自动测试（只用假资料，不会碰到 data/）：node --test "tests/*.test.js"
 build/build-exe.js       打包脚本（会把 server.js + lib/ 合并成一个文件，再连同 public/ 打包进 exe；build/vendor/ 为随附的 postject）
 dist/                    便携版输出（不进 Git）
 config.json              首次运行生成（密码、密钥）

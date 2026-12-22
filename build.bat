@@ -15,6 +15,14 @@ if errorlevel 1 (
 )
 rem Note: after a long command, cmd (chcp 65001) may mis-read non-ASCII lines that follow,
 rem so every message after the build is printed by build-exe.js. Keep the lines below ASCII only.
+echo [test] Running automatic tests...
+node --test --test-reporter=dot "tests/*.test.js"
+if errorlevel 1 (
+  echo.
+  echo [ERROR] Tests failed. The exe was NOT built. Please send this window to the maintainer.
+  pause
+  exit /b 1
+)
 node build\build-exe.js
 if errorlevel 1 (
   pause

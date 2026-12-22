@@ -76,7 +76,8 @@ public/                   网页（只有程序和样式，没有数据）
   js/guest/main.js        嘉宾揭晓页
 start.sh                  Linux / macOS：启动服务端（⚠ 必须 LF，见 .gitattributes）
 Keypad/                   所有实体按键相关的东西都放这里（见 Keypad/README.md）：嘉宾揭晓按钮：Pico 版用 /api/guest/stream 的 "guestArmed"；ESP32 两个版本每 0.5 秒 GET /api/guest/button?k=&id=&rssi=&rtt=&miss=&up=&v=（回 {armed}，以服务端为准，顺便报信号和延迟，控制端显示），揭晓都用 /api/guest/reveal：pico-guest-button/（CircuitPython code.py 经 USB 串口和电脑端 bridge.js 交换一行一句的 KEY:DOWN / L:灯号，bridge 用 PowerShell 的 .NET SerialPort 开串口，零依赖；bridge-config.json 不进 git）、esp32-guest-button/（Arduino，自己连 WiFi；设置存 NVS（Preferences），插电按住按钮 / 未设置 / 60 秒连不上 WiFi 时开热点 AwardBox-XXXX（主机名同名，连上 WiFi 后打开按钮 IP 也是设置页） + 设置网页 192.168.4.1；可选的 secrets.h 只当默认值，不进 git）、esp32-guest-button-lcd/（同一份程序的屏幕版：灯换成 1602A，自己写的 HD44780 驱动只用 Wire，I2C 转接板或并口都可以；和灯版共用 NVS 命名空间 guestbtn，改了两边共有的逻辑要两个文件一起改）；test-protocol.js 用 Node 模拟 ESP32 的请求；code.py 是无关的 MIDI 键盘
-build.bat                 双击编译 exe
+build.bat                 双击编译 exe（先跑 tests/，失败就停止）
+tests/                    自动测试（node:test，零依赖，只用假资料）：helper.js（复制 server.js + lib + public 到系统临时文件夹才跑；假名单每一栏都带记号，leaked() 查公开视图有没有未揭晓的东西；loadControl() 用假页面载入 core / editor / import）、show.test.js（流程 + 防泄露）、server.test.js（真的启动服务端）、import.test.js（Excel 导入、两边各一份的规则要一致）、structure.test.js（版本号、语法、顶层重名、换行、.gitignore）
 build/build-exe.js        SEA 打包脚本（离线）：bundle() 合并服务端代码，public/ 全部作为资源
 build/vendor/             随附的 postject（注入 SEA blob）和 resedit（改 exe 图标与版本信息），都是 MIT
 build/icon/               应用图标源文件：icon.svg（≥48px）、icon-small.svg（≤40px）、icon.ico、PNG
@@ -175,6 +176,8 @@ README.md                 用户文档（中文）
 **用户的 Windows 电脑**：Node.js v24.21.0；Claude Code 直接在这台电脑上跑，可以本机编译、运行 exe。
 
 ## 测试方法（云端环境验证过的流程）
+
+- **每次改完先跑**：`node --test "tests/*.test.js"`（需要 Node 22+，约 10 秒，可以直接在项目主目录跑，不碰 `data/`）。规则改了要同时改测试；新的上级 / 维护者规则要加一项测试，名称写来源和日期。画面和特效测试不到，照下面的方法看。
 
 - **服务端流程**：用 `curl` 登录（带 `X-AC: 1`）→ 发动作 → 读 `/api/display/stream`（用 `--max-time 1`），确认未揭晓的名字没有出现在输出里。
 - **重构后的回归**：新旧两个版本各起一个服务端（不同端口），用同一个脚本走完整场 + 所有动作 / 接口，把每一步的状态和公开视图写成文本再 `diff`，应该完全一样。
