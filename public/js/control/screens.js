@@ -9,6 +9,8 @@
 "use strict";
 
 const SCR_CAN = window.isSecureContext && "getScreenDetails" in window;
+// 不能检测的原因（窗口照样可以打开，只是要自己拖）
+const SCR_WHY = (window.isSecureContext ? "这个浏览器不能检测屏幕，请用 Chrome 或 Edge" : "请在接大屏的电脑用 http://127.0.0.1 打开控制端，才能选屏幕") + "。现在按「打开」后，要自己把窗口拖到大屏、按 F 全屏";
 let scrInfo = null;            // ScreenDetails（没有检测 / 没有授权 = null）
 const scrWin = new Map();      // 屏幕名 → 打开的输出页窗口
 let scrSig = "";               // 上次画的内容：没有变就不重画（不然选单会自己收起来）
@@ -36,7 +38,7 @@ function scrTargets() {
 }
 
 async function scrDetect(quiet) {
-  if (!SCR_CAN) return quiet || toast("要用 http://127.0.0.1 打开控制端，才能检测屏幕", true);
+  if (!SCR_CAN) return quiet || toast(SCR_WHY, true);
   try {
     if (!scrInfo) {
       scrInfo = await window.getScreenDetails();
@@ -122,13 +124,13 @@ function renderScreens() {
 
   // 「输出设置」里面：设一次就好的
   const all = scrInfo ? [...scrInfo.screens] : [];
-  $("scrFound").textContent = scrInfo ? `检测到 ${all.length} 块屏幕` : SCR_CAN ? "还没检测屏幕" : "要用 http://127.0.0.1 打开控制端才能检测";
+  $("scrFound").textContent = scrInfo ? `检测到 ${all.length} 块屏幕` : SCR_CAN ? "按「检测屏幕」后才能选" : SCR_WHY;
   $("bScrFind").disabled = !SCR_CAN;
   $("bScrId").disabled = !scrInfo;
   $("scrPick").replaceChildren(...list.map((sc) => {
     const k = store.get("ac_scr_" + sc.name), saved = all.some((x) => scrKey(x) === k) ? k : "", d = target.get(sc.name);
     const pick = el("select", { onchange: (e) => { store.set("ac_scr_" + sc.name, e.target.value); scrSig = ""; renderScreens(); } },
-      el("option", { value: "" }, !scrInfo ? "自己拖到大屏" : `自动${saved ? "" : d ? ` → 屏幕 ${all.indexOf(d) + 1}` : "（没有别的屏幕）"}`),
+      el("option", { value: "" }, !scrInfo ? (SCR_CAN ? "还没检测屏幕" : "不能选") : `自动${saved ? "" : d ? ` → 屏幕 ${all.indexOf(d) + 1}` : "（没有别的屏幕）"}`),
       ...all.map((x, i) => el("option", { value: scrKey(x) }, scrName(x, i))));
     pick.value = saved; pick.disabled = !scrInfo;
     return el("label", { class: "pick" }, el("span", {}, sc.name), pick);
