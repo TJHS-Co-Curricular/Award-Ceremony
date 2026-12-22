@@ -3,4 +3,5 @@
  */
 "use strict";
 
+$("hVer").textContent = "v" + CLIENT_VERSION; // 标题后面的版本号（维护者 2026-11-26）
 boot().catch(() => showLogin());

@@ -50,5 +50,6 @@ function diagLoop(now) {
   diagBox.textContent =
     `FPS ${String(fps).padStart(3)}   最低 ${low}（10 秒）   最慢一帧 ${worst.toFixed(0)}ms   卡顿 ${diagHitches.length} 次（1 分钟）\n` +
     `连线 ${off ? '✗ 断线重连中' : '✓ 正常'}   断线 ${diagDrops} 次（打开页面以来）   画面 ${scene}\n` +
-    `舞台 ${SW}×${SH}   窗口 ${innerWidth}×${innerHeight} ×${devicePixelRatio}${parts ? '   ' + parts : ''}${mem}`;
+    `舞台 ${SW}×${SH}   窗口 ${innerWidth}×${innerHeight} ×${devicePixelRatio}${parts ? '   ' + parts : ''}${mem}\n` +
+    `显卡 ${gpuName().replace(/^ANGLE \(|\s*\(0x.*$|\s*Direct3D.*$/g, '') || '认不出来'}   ${FXC.lite ? '省显卡模式' : '完整效果'}`;
 }

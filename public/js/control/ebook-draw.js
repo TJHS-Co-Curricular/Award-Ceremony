@@ -1,5 +1,5 @@
 /*
- * 控制端 · 电子书（三）画页面（1.95 从 ebook.js 拆出来，画面不变）：每页一张 1654 × 2339 的 canvas。
+ * 控制端 · 电子书（三）画页面（1.95 从 ebook.js 拆出来，画面不变）：每页一张 1654 × 2339 的 canvas（300 dpi 时放大 1.5 倍，坐标照旧）。
  *   共用：ebPaper()（纸张 + 背景图片 + 淡化）、ebFrame、ebRule、ebFoot、ebLines、ebGoldText、ebPhoto、ebJustify
  *   每种页：ebDrawCover、ebDrawPreface、ebDrawToc、ebDrawGallery、ebDrawBts（拍立得）、ebDrawSection（大类 / 部门分隔页）、ebDrawFlow（得奖者）、ebDrawAppendix、ebDrawBack
  *   ebDraw(plan, i, ctx)：按排版计划的第 i 页选上面哪一种来画
@@ -10,8 +10,9 @@
 /* ---- 画页面 ---- */
 let EB_BGI = { cover: null, page: null };   // 背景图片（ebPrepare() 读好）
 function ebPaper(kind = 'page') {
-  const cv = document.createElement('canvas'); cv.width = EB_PW; cv.height = EB_PH;
+  const k = ebK(), cv = document.createElement('canvas'); cv.width = Math.round(EB_PW * k); cv.height = Math.round(EB_PH * k);
   const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
+  if (k !== 1) g.setTransform(k, 0, 0, k, 0, 0);   // 300 dpi：照样用 1654 × 2339 的坐标画（阴影不跟着缩放，画阴影的地方自己乘 ebK()）
   g.fillStyle = EB_C.paper; g.fillRect(0, 0, EB_PW, EB_PH);
   const bg = EB_BGI[kind];
   if (bg && bg.naturalWidth) {   // 按比例铺满（多出来的裁掉），再盖一层淡化
@@ -198,7 +199,7 @@ function ebDrawGallery(p, n, ev, imgs) {
 function ebPolaroid(g, it, cx, cy, fw, fh, ph, k, contain) {
   g.save(); g.translate(cx, cy); g.rotate(k * 1.2 * Math.PI / 180);
   const x0 = -fw / 2, y0 = -fh / 2, w = fw - EB_BTS_PAD * 2;
-  g.shadowColor = thC('rgba(60,45,20,.22)'); g.shadowBlur = 22; g.shadowOffsetY = 8;
+  g.shadowColor = thC('rgba(60,45,20,.22)'); g.shadowBlur = 22 * ebK(); g.shadowOffsetY = 8 * ebK();
   g.fillStyle = thC('#fffdf8'); g.fillRect(x0, y0, fw, fh);
   g.shadowColor = 'transparent';
   ebPhoto(g, it.img, x0 + EB_BTS_PAD, y0 + EB_BTS_PAD, w, ph, contain);
@@ -250,7 +251,7 @@ function ebDrawSection(p, n, ev) {
 // 胸花（奖章花结）：两条金色飘带 + 一圈褶边花瓣 + 金色内圈；label 空 = 圆心是金扣、不写字
 function ebRosette(g, cx, cy, r, label) {
   g.save();
-  g.shadowColor = thC('rgba(60,40,10,.35)'); g.shadowBlur = r * .25; g.shadowOffsetY = r * .08;
+  g.shadowColor = thC('rgba(60,40,10,.35)'); g.shadowBlur = r * .25 * ebK(); g.shadowOffsetY = r * .08 * ebK();
   for (const k of [-1, 1]) {   // 飘带：从圆心往左下 / 右下垂，末端剪成燕尾
     const a = k * .32, L = r * 1.95, W = r * .5;
     g.save(); g.translate(cx, cy); g.rotate(a);

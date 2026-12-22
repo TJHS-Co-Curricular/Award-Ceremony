@@ -1,5 +1,5 @@
 /*
- * 特效 · 背景浮尘：整个舞台底层缓慢飘动的金色微粒（canvas #bg，约 30 fps）。
+ * 特效 · 背景浮尘：整个舞台底层缓慢飘动的金色微粒（canvas #bg，约 30 fps；省显卡模式 FXC.lite 约 15 fps）。
  * 显示 / 数量：控制端「效果控制」（FXC.dustOn、FXC.dustAmount），改了由 fxconf.js 调 dustBuild() 重建。
  * 提供：dustBuild()
  * 需要：stage.js（SW、SH、PREVIEW）、display/fxconf.js（FXC）、shared/theme.js（thC：主题颜色）
@@ -16,10 +16,11 @@ function dustBuild() {
   bg.clearRect(0, 0, SW, SH);
 }
 dustBuild();
-let bgOdd = false;
+let bgTick = 0;
 (function drawBg() {
   requestAnimationFrame(drawBg);
-  if ((bgOdd = !bgOdd) || !dust.length) return;   // 隔帧画一次（≈30 fps）；关掉时不画
+  const step = FXC.lite ? 4 : 2;   // 每几格画一次：2 ≈ 30 fps，省显卡 4 ≈ 15 fps（飘得很慢，看不出差别）
+  if (++bgTick % step || !dust.length) return;   // 关掉时不画
   if (REC_SKIP) {   // 导出影片快转：只移动，不画
     for (const d of dust) { d.x += d.vx * 2; d.y += d.vy * 2; d.t += .04; if (d.y < -10 || d.x > SW + 10) { d.y = SH + 10; d.x = Math.random() * SW; } }
     return;
@@ -27,7 +28,7 @@ let bgOdd = false;
   bg.clearRect(0, 0, SW, SH);
   const col = thC('#f2d48a');   // 主题颜色（shared/theme.js）
   for (const d of dust) {
-    d.x += d.vx * 2; d.y += d.vy * 2; d.t += .04;   // 隔帧画，步长加倍保持原速度
+    d.x += d.vx * step; d.y += d.vy * step; d.t += .02 * step;   // 隔几格画，步长跟着加大，保持原速度
     if (d.y < -10 || d.x > SW + 10) { d.y = SH + 10; d.x = Math.random() * SW; }
     bg.globalAlpha = d.a * (.6 + .4 * Math.sin(d.t));
     bg.fillStyle = col;

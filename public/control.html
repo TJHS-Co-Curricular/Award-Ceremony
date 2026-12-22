@@ -34,7 +34,7 @@
 
 <div id="app" class="hidden">
   <header class="top">
-    <div class="brand"><h1 id="hTitle">颁奖控制台</h1><small id="hSub"></small></div>
+    <div class="brand"><h1 id="hTitle">颁奖控制台 <span id="hVer"></span></h1><small id="hSub"></small></div>
     <nav class="tabs"><button data-tab="live" class="on">现场控制</button><button data-tab="edit">奖项编辑</button><button data-tab="export">图片导出</button><button data-tab="ebook">电子书</button><button data-tab="poster">海报导出</button><button data-tab="fx">效果控制</button><button data-tab="check">会前检查</button></nav>
     <div class="side">
       <div class="status">
@@ -235,6 +235,7 @@
               <label class="xr" title="正数往下，负数往上（页面高度的 %）">标题上下微调 <input type="range" id="eb_titleY" min="-40" max="40" step="1"><span id="eb_titleYV"></span></label>
               <label class="xr" title="活动名称开头是年份时，封面上年份自己一行（2026 / 联课表扬大会）；只管封面">封面年份单独一行 <input type="checkbox" id="eb_coverYear" style="width:auto;justify-self:start"><span></span></label>
               <label class="xr" title="大类名称开头是年份时，部门 / 大类分隔页上年份自己一行（2026年 / 成果汇报竞赛奖）；和封面分开设">分隔页年份单独一行 <input type="checkbox" id="eb_secYear" style="width:auto;justify-self:start"><span></span></label>
+              <label class="xr" title="200 dpi 文件比较小，手机看够用；300 dpi 字和线更清楚，适合拿去印，文件大约 2 倍多、导出比较慢">清晰度 <select id="eb_dpi"><option value="200">200 dpi（默认）</option><option value="300">300 dpi（印刷用）</option></select><span></span></label>
               <label class="xr">印学号 <input type="checkbox" id="eb_showSid" style="width:auto;justify-self:start"><span></span></label>
               <label class="xr" title="现场从低到高公布（第 3 名 → 第 1 名、铜 → 银 → 金）；勾选后电子书在同一分类里倒过来，最高的排前面">最高名次排前面 <input type="checkbox" id="eb_topFirst" style="width:auto;justify-self:start"><span></span></label>
             </div>

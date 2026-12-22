@@ -27,7 +27,13 @@ if (!FX_WORKER) {
   // 保险：6 秒内后台线程没回报（浏览器不支持 / 出错）→ 改用主线程模式重新载入（画布已经交出去，只能重新载入）
   setTimeout(() => { if (!alive) location.replace(location.href + (location.search ? '&' : '?') + 'worker=0'); }, 6000);
   // 转达：名字和主线程模式一样（挂在 window 上，控制端预览也能叫）
-  window.burst = n => fxWorker.postMessage({ burst: n });
+  // 闪光画布平常是空的，但盖满整个画面，显卡每一帧都要合成它：没有闪光时收起来，闪之前才打开（一次最多约 2.6 秒）
+  let fxHide = 0;
+  $('fx').style.display = 'none';
+  window.burst = n => {
+    if (FXC.flashOn) { $('fx').style.display = ''; clearTimeout(fxHide); fxHide = setTimeout(() => { $('fx').style.display = 'none'; }, 3200); }
+    fxWorker.postMessage({ burst: n });
+  };
   window.fxPush = (next, flags = {}) => fxWorker.postMessage({ fx: next, flags });
   window.fxSizeCanvases = (w, h) => fxWorker.postMessage({ size: [SW, SH, w, h] });
 }

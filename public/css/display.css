@@ -231,3 +231,19 @@ html.bg-clear,.bg-clear body{background:transparent}
 #black.on{opacity:1}
 #conn{position:fixed;right:10px;bottom:10px;width:10px;height:10px;border-radius:50%;background:#e04848;z-index:100;opacity:0;transition:opacity .3s}
 #conn.show{opacity:.85}
+
+/* ===== 省显卡模式（html.lite，display/fxconf.js 决定；维护者 2026-12-22）=====
+ * 原则：停下来的画面里，除了浮尘什么都不动 —— 动一样东西，显卡就要重新合成整个画面。出场动画保留，只是不用模糊。 */
+.lite .goldtext{animation:none;background-position:42% 0}
+.lite .scene.enter h2,.lite .scene.enter h1,.lite #s-photo.enter h1 span{animation:rise-lite 1.2s cubic-bezier(.2,.7,.2,1) both}
+.lite .spot{animation:none;transform:translateX(calc(var(--sw,1920px) * .25));will-change:auto}
+.lite #s-title .soon,.lite .card.hidden .q,.lite #susp i{animation:none;opacity:.85}
+.lite .card .shade .spk{animation:none;opacity:.6}
+.lite .card{box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.lite .card.hidden{box-shadow:none}
+.lite .card.pop{animation-name:pop-lite}
+.lite #s-reveal .card{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.lite #s-reveal.suspense #grid .card{filter:none;opacity:.42}
+.lite #s-reveal.crowned #grid .card:not(.win){filter:none;opacity:.32}
+@keyframes rise-lite{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pop-lite{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.04)}100%{transform:none}}

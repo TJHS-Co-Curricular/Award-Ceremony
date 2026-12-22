@@ -3,7 +3,7 @@
  *   ebook.js（这个：尺寸 / 颜色常量、设置 EB、表单、电子书图片上传、排序 ebOrder、ebPrepare、预览、导出）
  *   → ebook-plan.js（每页放什么、前言 / 附录分页）→ ebook-draw.js（画每一种页面）→ ebook-html.js（翻书网页模板 ebHtml）
  *   封面 → 前言（可多页）→ 目录（有页码）→ 活动照片集锦 → 大类分隔页 → 分类标题 + 奖项（每页最多 6 位，2 × 3；只有 1 位就放大）→ 编委 / 鸣谢 → 附录（例：表扬办法）
- * 每页用 canvas 画成 A4（1654 × 2339，约 200 dpi）JPG，全部嵌进同一个 .html：双击用浏览器打开就能翻书，
+ * 每页用 canvas 画成 A4（1654 × 2339，约 200 dpi；EB.dpi = 300 时 2481 × 3509）JPG，全部嵌进同一个 .html：双击用浏览器打开就能翻书，
  * 电脑上两页摊开、手机上一页一页翻；「导出 PDF」每页刚好一张 A4。用户定（2026-11-21）：一页 6 位、米白底、要集锦和编委 / 鸣谢；2026-11-23 拿掉翻书网页的打印、加配色（EB.color / EB.paper）。
  * 「导出 PDF」= 同一套页面直接组成 PDF（output.js 的 outPdf()，每页一张 A4 JPG），给 Google Drive / Sites、印刷店用。
  * 设置（封面副标题、印不印学号、前言、集锦照片文件名、编委、鸣谢）存在服务端 data/ebook.json（GET / PUT /api/control/ebook）。
@@ -15,7 +15,9 @@
  */
 'use strict';
 
-const EB_PW = 1654, EB_PH = 2339, EB_Q = .85;              // A4（210 × 297 mm）约 200 dpi；JPG 质量
+const EB_PW = 1654, EB_PH = 2339, EB_Q = .85;              // A4（210 × 297 mm）约 200 dpi；JPG 质量。版面都用这个尺寸算
+// 清晰度（维护者 2026-11-26）：EB.dpi = 200（默认，和以前一样）或 300；300 时画布放大 1.5 倍（2481 × 3509），版面不变、只是像素多
+const ebK = () => (EB.dpi === 300 ? 1.5 : 1);
 const EB_MX = 150, EB_MT = 160, EB_MB = 190;              // 左右、上、下边距（下面放页码）
 const EB_CW = EB_PW - EB_MX * 2, EB_AVAIL = EB_PH - EB_MT - EB_MB;
 const EB_C0 = { paper: '#fbf8f1', ink: '#2b241a', gold: '#a8823a', gold2: '#d2b067', muted: '#7d725c', line: '#e0d3b2', box: '#efe8d8' };
@@ -58,7 +60,7 @@ const EB_BTS_H = EB_BTS_PAD + EB_BTS_PH + EB_BTS_CAP, EB_BTS_GAP = 40, EB_BTS_N 
 
 /* ---- 设置（data/ebook.json） ---- */
 const EB_DEF = () => ({ coverSub: '颁奖纪念特刊', coverYear: true, showSid: false, topFirst: true, color: '', paper: 'cream',
-  logoSrc: 'school', logoPos: 'top', logoSize: 100, logoX: 0, logoY: 0, bgFade: 0, coverFade: 0, frame: true,
+  logoSrc: 'school', logoPos: 'top', logoSize: 100, logoX: 0, logoY: 0, bgFade: 0, coverFade: 0, frame: true, dpi: 200,
   coverKicker: '', coverEvSub: true, coverInfo: true, titlePos: 'mid', titleY: 0, prefaceTitle: '前言', preface: '', prefaceBy: '', prefacePhoto: '',
   galleryTitle: '活动剪影', gallery: [], btsTitle: '幕后花絮', bts: [], editors: '', thanks: '', appendixTitle: '', appendixSub: '', appendix: '' });
 const ebNum = (x, lo, hi, def) => (Number.isFinite(+x) && x !== '' && x != null ? Math.min(hi, Math.max(lo, Math.round(+x))) : def);
@@ -72,6 +74,7 @@ function ebClean(v) {
     // Logo 与背景（用户定 2026-11-23）：Logo 来源 school 学校 / own 电子书自己的 / none；位置 top 标题上方 / tl / tr / bc；大小 %；微调 = 页面的 %
     logoSrc: ['own', 'none'].includes(v?.logoSrc) ? v.logoSrc : 'school', logoPos: ['tl', 'tr', 'bc'].includes(v?.logoPos) ? v.logoPos : 'top',
     logoSize: ebNum(v?.logoSize, 20, 300, 100), logoX: ebNum(v?.logoX, -40, 40, 0), logoY: ebNum(v?.logoY, -40, 40, 0), bgFade: ebNum(v?.bgFade, 0, 90, 0), frame: v?.frame !== false,
+    dpi: +v?.dpi === 300 ? 300 : 200,   // 清晰度：200 / 300 dpi（维护者 2026-11-26）
     // 封面（用户定 2026-11-23）：封面背景淡化和每页分开；小标题（活动名称上面一行）；活动副标题、日期时间地点开关；标题位置 mid / top / bottom + 上下微调（页面高度 %）
     coverFade: ebNum(v?.coverFade, 0, 90, 0), coverKicker: s(v?.coverKicker, 60, ''), coverEvSub: v?.coverEvSub !== false, coverInfo: v?.coverInfo !== false,
     titlePos: ['top', 'bottom'].includes(v?.titlePos) ? v.titlePos : 'mid', titleY: ebNum(v?.titleY, -40, 40, 0),
@@ -138,7 +141,7 @@ $('eb_paperOwn').oninput = () => { ebPaperHint(); ebChanged(); };
 // Logo 与背景（用户定 2026-11-23）：电子书自己的 Logo、封面 / 每页背景图片存服务器 data/backgrounds/ebook-*（/api/control/ebook-img?k=）
 let ebImgVer = {}, ebImgCache = {};
 const EB_SLIDERS = [['eb_logoSize', 'logoSize', '%'], ['eb_logoX', 'logoX', '%'], ['eb_logoY', 'logoY', '%'], ['eb_coverFade', 'coverFade', '%'], ['eb_bgFade', 'bgFade', '%'], ['eb_titleY', 'titleY', '%']];
-const EB_CHECKS = [['eb_secYear', 'secYear'], ['eb_frame', 'frame'], ['eb_coverEvSub', 'coverEvSub'], ['eb_coverInfo', 'coverInfo']], EB_SELS = [['eb_logoSrc', 'logoSrc'], ['eb_logoPos', 'logoPos'], ['eb_titlePos', 'titlePos']];
+const EB_CHECKS = [['eb_secYear', 'secYear'], ['eb_frame', 'frame'], ['eb_coverEvSub', 'coverEvSub'], ['eb_coverInfo', 'coverInfo']], EB_SELS = [['eb_logoSrc', 'logoSrc'], ['eb_logoPos', 'logoPos'], ['eb_titlePos', 'titlePos'], ['eb_dpi', 'dpi']];
 function ebLogoUI() {
   for (const [id, k] of EB_SELS) $(id).value = EB[k];
   for (const [id, k] of EB_CHECKS) $(id).checked = EB[k];

@@ -74,8 +74,8 @@ async function drawPhoto(cv, box, url, idLeft = null) {
     const blob = await (await fetch(url)).blob();
     if (!cv.isConnected) return;
     const bm = await createImageBitmap(blob);
-    // 舞台缩放到屏幕的倍数 × 1.25（入围得主会放大一点，留余量），但不超过原图
-    let s = Math.min(2, Math.max(1, stage.getBoundingClientRect().width / SW || 1)) * 1.25;   // 至少按舞台像素（窗口之后放大也清楚）
+    // 舞台缩放到屏幕的倍数 × 1.25（入围得主会放大一点，留余量；省显卡模式不留），但不超过原图
+    let s = Math.min(2, Math.max(1, stage.getBoundingClientRect().width / SW || 1)) * (FXC.lite ? 1 : 1.25);   // 至少按舞台像素（窗口之后放大也清楚）
     s = Math.min(s, bm.width / Math.max(1, box.offsetWidth), bm.height / Math.max(1, box.offsetHeight));
     const W = Math.max(1, Math.round(box.offsetWidth * s)), H = Math.max(1, Math.round(box.offsetHeight * s));
     cv.width = W; cv.height = H;

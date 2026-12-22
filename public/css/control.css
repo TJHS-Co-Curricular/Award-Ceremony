@@ -41,6 +41,7 @@ textarea{resize:vertical;font-family:ui-monospace,Consolas,"Microsoft YaHei",mon
 header.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
 header.top .brand{min-width:0;display:flex;flex-direction:column;line-height:1.25}
 header.top h1{margin:0;font-size:16px;font-weight:700;white-space:nowrap}
+header.top h1 #hVer{color:var(--muted);font-size:12px;font-weight:400;margin-left:2px}   /* 控制端版本号（core.js 的 CLIENT_VERSION，维护者 2026-11-26） */
 header.top .brand small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.top .brand small:empty{display:none}
 .tabs{display:flex;gap:2px;padding:3px;background:#0c0e12;border:1px solid var(--line);border-radius:9px}
