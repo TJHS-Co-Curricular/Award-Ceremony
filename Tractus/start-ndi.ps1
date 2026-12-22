@@ -30,8 +30,8 @@ if (Test-Path -LiteralPath $UrlFile) {
 } elseif (Test-Path -LiteralPath $ConfigFile) {
   $cfg = Get-Content -LiteralPath $ConfigFile -Raw -Encoding UTF8 | ConvertFrom-Json
   foreach ($s in $cfg.screens) {
-    # 名称后面加「·OBS」：大屏程序认得这个写法，会套用这个屏幕自己的效果设定
-    $n = [uri]::EscapeDataString("$($s.name)·OBS")
+    # 名称后面加「·NDI」：大屏程序认得这个写法，会套用这个屏幕自己的效果设定
+    $n = [uri]::EscapeDataString("$($s.name)·NDI")
     $list += @{ W = [int]$s.width; H = [int]$s.height; Url = "http://127.0.0.1:$($cfg.port)/display?k=$($cfg.displayKey)&res=$($s.width)x$($s.height)&name=$n" }
   }
 }

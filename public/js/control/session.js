@@ -43,6 +43,7 @@ async function boot() {
   $("app").classList.remove("hidden");
   setupPreview();
   fillObsHosts();
+  scrInit();
   loadDraft();
   socLoad();
   render();

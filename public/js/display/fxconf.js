@@ -1,6 +1,6 @@
 /*
  * 大屏 · 效果设定：控制端「效果控制」分页调的值（服务端 data/fx.json，经公开视图 v.fx 推来）。
- * 本屏幕用：默认值 ← 所有屏幕的设定 ← 本屏幕（网址 name=，OBS 版去掉「·OBS」）单独的设定 ← 控制端预览的暂时设定。
+ * 本屏幕用：默认值 ← 所有屏幕的设定 ← 本屏幕（网址 name=，去掉 OBS / NDI 版的「·OBS」「·NDI」）单独的设定 ← 控制端预览的暂时设定。
  * 值改了马上生效：交给 fxPush()（fx/react.js；后台线程模式由 fx/host.js 转达），需要重建的特效会在下一帧重建，不用刷新页面。
  * 提供：FXC（目前生效的设定）、fxSet(v.fx)、fxPreviewSet(obj)（控制端预览窗口专用）
  * 需要：stage.js（qs、$）、shared/theme.js（themeApply）；调用时才用到 fx/react.js 或 fx/host.js（fxPush）、render.js
@@ -18,7 +18,7 @@ const FX_DEF = {
   logoOn: true, logoSize: .16, logoMargin: .025, logoOpacity: 1,   // 照片右上角的学校 Logo（大小、边距 = 照片宽度的比例）
   sLogoOn: true, sLogoSize: .15, sLogoMargin: .025, sLogoOpacity: 1   // 画面左上角的学校 Logo（大小、边距 = 画面高度的比例）
 };
-const FX_SCREEN = (qs.get('name') || '').replace(/·OBS$/, '');
+const FX_SCREEN = (qs.get('name') || '').replace(/·(OBS|NDI)$/, '');
 let FXC = { ...FX_DEF }, fxSrv = null, fxLocal = null;
 /* 省显卡模式（维护者 2026-12-22：学校的电脑多数只有 Intel 核显）：
  * 画面上只要有一样东西在动，显卡就要把整个大画面重新合成一次，核显最吃力的就是这个。

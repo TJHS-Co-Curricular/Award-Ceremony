@@ -53,6 +53,12 @@ header.top .status{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justif
 header.top .status .tag:empty{display:none}
 header.top .side > button{padding:6px 10px;white-space:nowrap}
 .tag.conn{display:inline-flex;align-items:center}
+/* 1280 左右的屏幕：分页窄一点，右边的状态排成一行 */
+@media (max-width:1500px){
+  header.top{grid-template-columns:minmax(0,1fr) auto auto;gap:12px}
+  header.top .tabs button{padding:7px 11px}
+  header.top .status{flex-wrap:nowrap}
+}
 /* 窗口窄时：分页移到第二行、占满宽度 */
 @media (max-width:1180px){
   header.top{grid-template-columns:minmax(0,1fr) auto}
@@ -125,6 +131,28 @@ kbd{font:11px ui-monospace,Consolas,monospace;border:1px solid #444b58;border-bo
 body.privacy .secret{filter:blur(7px);transition:filter .15s}
 body.privacy .secret:hover,body.privacy .secret:focus{filter:none}
 .log{font:12px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--muted);max-height:220px;overflow:auto;background:#0c0e12;border:1px solid var(--line);border-radius:6px;padding:8px}
+.scrh{display:flex;align-items:center;justify-content:space-between}
+#bScrOff{padding:3px 9px;font-size:12px;letter-spacing:0;text-transform:none;border-color:var(--bad);color:#ff9c9c}
+.scr{border-bottom:1px solid var(--line);padding:8px 0}
+.scr:last-child{border-bottom:0}
+.scr .h{display:flex;align-items:center;gap:6px}
+.scr .h b{flex:1}
+.scr .dot{margin-right:2px}
+.scr .dot.idle{background:#4a5160}
+.scr button,.scrbar button{padding:5px 11px;font-size:12px;white-space:nowrap}
+.scr .ndi-off{color:var(--muted)}
+.scr .ndi-on{background:rgba(47,166,106,.18);border-color:#2f7a55;color:#7fd8a7}
+.scr .ndi-starting{border-color:var(--warn);color:#ffc98a}
+.scr .ndi-error{border-color:var(--bad);color:#ff9c9c}
+.scr .e{margin-top:6px;font-size:12px;color:#ff9c9c}
+.scrmore{margin-top:4px;font-size:13px;background:none;border:0;padding:0}
+.scrmore summary{cursor:pointer;color:var(--muted);font-size:12px;padding:4px 0}
+.scrmore h3{margin:14px 0 6px;font-size:12px;font-weight:600;color:var(--muted)}
+.scrbar{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.scrbar span{flex:1}
+.pick{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px}
+.pick span{flex:none;min-width:3em}
+.pick select{flex:1;min-width:0;padding:5px 6px;font-size:12px}
 .urlbox{font:12px ui-monospace,Consolas,monospace;word-break:break-all;background:#0c0e12;border:1px solid var(--line);border-radius:6px;padding:8px;margin-bottom:6px}
 .urlbox .row{display:flex;gap:6px;align-items:flex-start;margin-top:4px}
 .urlbox .row span{flex:1}
@@ -162,7 +190,7 @@ body.privacy .secret:hover,body.privacy .secret:focus{filter:none}
 .gstate{padding:8px 10px;border-radius:6px;background:#0c0e12;border:1px solid var(--line);margin-bottom:8px;font-size:13px}
 
 /* ===== 图片导出分页 ===== */
-#export{height:100%;overflow:auto;padding:18px}
+#export,#ebook,#poster,#fx,#check{height:100%;overflow:auto;padding:18px}   /* 每页自己卷动，上面的分页列不动 */
 .xwrap{max-width:1700px;margin:0 auto}
 .xl{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .xgrid{display:grid;grid-template-columns:minmax(440px,560px) minmax(0,1fr);gap:16px;align-items:start}
@@ -175,6 +203,9 @@ table.xt tr.off td:not(:first-child){opacity:.35}
 .xchk{display:inline-flex;gap:3px;align-items:center;margin-right:6px;font-weight:700;cursor:pointer}
 .xr{display:grid;grid-template-columns:120px 1fr 52px;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin:6px 0}
 .xr input[type=range]{padding:0}
+.xr input[type=checkbox]{justify-self:start}
+#export .xr{grid-template-columns:158px minmax(0,1fr) 52px}
+#poster .xr{grid-template-columns:120px minmax(0,1fr) 68px}
 @media (max-width:1100px){ .xgrid{grid-template-columns:1fr} .xmain{position:static} }
 
 /* ===== 奖项编辑分页 ===== */

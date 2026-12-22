@@ -109,7 +109,16 @@
           <div id="bList"></div>
         </div>
         <div class="sec">
-          <h2>输出页地址（内网）</h2>
+          <h2 class="scrh">屏幕输出 <button id="bScrOff" class="hidden" title="关掉所有输出窗口和 NDI">全部关闭</button></h2>
+          <div id="scrRows"></div>
+          <details class="scrmore"><summary>输出设置</summary>
+          <h3>放到哪块屏幕</h3>
+          <div id="scrPick"></div>
+          <div class="scrbar"><span id="scrFound"></span><button id="bScrFind">检测屏幕</button><button id="bScrId" title="在每一块屏幕上轮流显示编号">识别屏幕</button></div>
+          <h3>已连接的输出页</h3>
+          <div id="dispList" class="muted">无</div>
+          <button id="bDiag" style="margin-top:8px;font-size:12px;padding:4px 10px" title="所有输出页左上角显示帧数、卡顿次数、连线状态，用来判断画面卡是电脑算不过来还是网络断线">📊 输出页显示帧数：关</button>
+          <h3>给其它电脑用的地址</h3>
           <div id="urls"></div>
           <div class="urlbox" style="margin-top:8px">
             <div class="row"><b style="flex:1;color:var(--ink)">OBS 场景集合（NDI 输出用）</b></div>
@@ -120,12 +129,8 @@
               <button id="bObs">下载</button>
             </div>
           </div>
-          <p class="muted" style="font-size:12px">每个屏幕用自己的地址，打开后把窗口拖到对应屏幕，按 <kbd>F</kbd> 全屏。只把输出页地址交给投影电脑。地址中的 <code>k</code> 是输出页密钥；输出页只会收到「已揭晓」的内容。</p>
-        </div>
-        <div class="sec">
-          <h2>已连接的输出页</h2>
-          <div id="dispList" class="muted">无</div>
-          <button id="bDiag" style="margin-top:8px;font-size:12px;padding:4px 10px" title="所有输出页左上角显示帧数、卡顿次数、连线状态，用来判断画面卡是电脑算不过来还是网络断线">📊 输出页显示帧数：关</button>
+          <p class="muted" style="font-size:12px">在别的电脑打开：每个屏幕用自己的地址，把窗口拖到对应屏幕，按 <kbd>F</kbd> 全屏。只把输出页地址交给投影电脑。地址中的 <code>k</code> 是输出页密钥；输出页只会收到「已揭晓」的内容。</p>
+          </details>
         </div>
         <div class="sec">
           <h2>本机操作记录</h2>
@@ -152,7 +157,7 @@
         <div class="xgrid">
           <div class="xside">
             <div class="ecard">
-              <div class="head"><b style="flex:1">文字样式</b><button id="bExPreset" style="padding:4px 9px;font-size:12px">恢复 Picture3 预设</button></div>
+              <div class="head"><b style="flex:1">文字样式</b><button id="bExPreset" style="padding:4px 9px;font-size:12px">恢复默认样式</button></div>
               <table class="xt"><thead><tr><th>项目</th><th>字号 pt</th><th>颜色</th><th>粗 / 斜</th><th>字距 em</th><th>字体</th></tr></thead><tbody id="exElems"></tbody></table>
               <datalist id="exFontList"></datalist>
               <p class="help">字号单位 pt，和 PowerPoint 16:9 投影片一样，任何导出尺寸都等比例；放不下时自动缩小。字体留空 = 跟随「奖项编辑」里的中文 / 英文字体；也可以填系统字体名称，或选上传过的字体（file:…）。团体图按固定比例换算字号。</p>
@@ -351,7 +356,7 @@
             </div>
           </div>
           <div class="xmain">
-            <div id="poPvBox" style="text-align:center"><canvas id="poPv" width="10" height="10" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000"></canvas></div>
+            <div id="poPvBox" style="text-align:center"><canvas id="poPv" width="10" height="10" style="max-width:100%;max-height:calc(100vh - 190px);border:1px solid var(--line);border-radius:4px;background:#000"></canvas></div>
             <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><span id="poPvCap" class="muted" style="font-size:12px;flex:1">—</span><button id="bPoPv" style="padding:4px 9px;font-size:12px">重新预览</button></div>
           </div>
         </div>
@@ -455,6 +460,7 @@
         </div>
 
         <div class="ecard">
+          <b style="display:block;margin-bottom:10px">活动资料</b>
           <div class="grid2">
             <label class="f"><span>活动名称（待机画面大标题）</span><input id="evTitle" maxlength="120"></label>
             <label class="f"><span>副标题</span><input id="evSub" maxlength="160"></label>
@@ -530,6 +536,7 @@
 <script src="/assets/js/control/session.js"></script>
 <script src="/assets/js/control/live.js"></script>
 <script src="/assets/js/control/live-view.js"></script>
+<script src="/assets/js/control/screens.js"></script>
 <script src="/assets/js/control/guest.js"></script>
 <script src="/assets/js/control/ui.js"></script>
 <script src="/assets/js/control/editor.js"></script>

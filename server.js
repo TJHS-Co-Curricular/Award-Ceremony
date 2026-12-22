@@ -20,6 +20,7 @@ const { lanUrls } = require('./lib/net');
 const { quit, askPassphraseLoop, encryptCmd, decryptCmd } = require('./lib/cli');
 require('./lib/actions');   // 注册「状态改变后」要做的事（推送、自动播放、嘉宾授权）
 const { handler } = require('./lib/routes');
+const { ndiHookExit } = require('./lib/ndi');
 
 process.on('uncaughtException', e => { console.error('程序错误：', e); quit(1); });
 
@@ -67,6 +68,7 @@ async function main() {
   loadState();
   loadFx();
 
+  ndiHookExit();
   const server = http.createServer(handler);
   server.listen(cfg.port, cfg.host, () => {
     printBanner(created);

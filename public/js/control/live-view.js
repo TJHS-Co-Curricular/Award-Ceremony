@@ -400,38 +400,7 @@ function render() {
   $("bDiag").classList.toggle("on", !!V.diag);
   $("bPhoto").classList.toggle("on", s.mode === "photo");
 
-  // 地址
-  const ub = $("urls");
-  ub.textContent = "";
-  const scr = V.screens?.length
-    ? V.screens
-    : [{ name: "输出页", width: 1920, height: 1080 }];
-  for (const sc of scr) {
-    const box = el(
-      "div",
-      { class: "urlbox" },
-      el(
-        "div",
-        { class: "row" },
-        el(
-          "b",
-          { style: "flex:1;color:var(--ink)" },
-          `${sc.name} · ${sc.width}×${sc.height}`,
-        ),
-        el("button", { onclick: () => openScreen(sc) }, "在本机打开窗口"),
-      ),
-    );
-    for (const u of V.urls)
-      box.append(
-        el(
-          "div",
-          { class: "row" },
-          el("span", {}, screenUrl(u, sc)),
-          el("button", { onclick: () => copy(screenUrl(u, sc)) }, "复制"),
-        ),
-      );
-    ub.append(box);
-  }
+  renderScreens(); // 屏幕输出（screens.js）
 }
 /* 预览：选择按哪个屏幕的比例显示 */
 function setupPreview() {
@@ -467,18 +436,6 @@ function applyPreview() {
     encodeURIComponent(V.displayKey) +
     "&preview=1" +
     (r ? "&res=" + r : "");
-}
-function screenUrl(u, sc) {
-  return `${u.display}&res=${sc.width}x${sc.height}&name=${encodeURIComponent(sc.name)}`;
-}
-function openScreen(sc) {
-  const url = `/display?k=${encodeURIComponent(V.displayKey)}&res=${sc.width}x${sc.height}&name=${encodeURIComponent(sc.name)}`;
-  const w = window.open(
-    url,
-    "award_" + sc.name,
-    `popup,width=${Math.min(sc.width, screen.availWidth)},height=${Math.min(sc.height, screen.availHeight)},left=40,top=40`,
-  );
-  if (!w) toast("浏览器拦截了弹出窗口，请允许本站弹窗", true);
 }
 function fillObsHosts() {
   const sel = $("obsHost");

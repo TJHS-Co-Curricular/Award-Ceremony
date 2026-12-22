@@ -122,8 +122,8 @@ function ckShow(list) {
   $('ckSum').className = bad.length ? 'dirty' : 'muted';
   $('ckNote').textContent = '只把问题列出来，不会改名单或文件。改好以后按「重新检查」。' + (dirty ? '　⚠ 奖项编辑里有没保存的修改：这里查的是已保存的名单。' : '');
   $('ckList').replaceChildren(...list.map(x => el('section', { class: 'ck' + (x.rows.length ? ' bad' : ' ok') },
-    el('h3', {}, el('span', { class: 'ckmark' }, x.rows.length ? '⚠' : '✓'), x.title, el('span', { class: 'muted' }, x.rows.length ? `　${x.rows.length} 条` : `　${x.okText}`)),
-    x.rows.length || x.title === '奖项名素材' || x.title === socL() + '查不到' ? el('p', { class: 'muted' }, x.tip) : null,
+    el('h3', {}, el('span', { class: 'ckmark' }, x.rows.length ? '⚠' : '✓'), x.rows.length ? x.title : x.title.replace(/(找不到|查不到)$/, ''), el('span', { class: 'muted' }, x.rows.length ? `　${x.rows.length} 条` : `　${x.okText}`)),
+    x.rows.length || x.title === '奖项名素材' || (x.title === socL() + '查不到' && !SOC.length) ? el('p', { class: 'muted' }, x.tip) : null,
     x.rows.length ? el('ul', {}, x.rows.slice(0, 300).map(([a, b]) => el('li', {}, el('b', {}, a), b ? el('span', { class: 'muted' }, '　' + b) : null)),
       x.rows.length > 300 ? el('li', { class: 'muted' }, `……还有 ${x.rows.length - 300} 条`) : null) : null)));
 }

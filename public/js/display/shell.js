@@ -43,6 +43,9 @@
     if (due) { next = make(1); nextBorn = Date.now(); }   // 放在旧画面后面载入
   }, 250);
 
+  // 控制端「屏幕输出 → 全屏」：控制端把点击的全屏权限转过来（js/control/screens.js 的 scrFull）
+  addEventListener('message', e => { if (e.source === window.opener && e.origin === location.origin && e.data === 'award-fullscreen') document.documentElement.requestFullscreen?.().catch(() => {}); });
+
   // 新的放到最上面「淡入」，不是把旧的淡出、露出后面的新画面：
   // 藏在后面的 iframe，OBS / Chrome 可能不再画它，画面停在载入时那一刻（例：合影画面）；直接露出来会闪一下旧画面（2026-11-18 现场反映）。
   // 所以先把新的放在最上面、几乎透明，让它真的画几帧，再淡入；淡入完才丢掉旧的。
