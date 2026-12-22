@@ -5,11 +5,11 @@
  *   （色相相加、饱和度按比例、亮度按比例，0 和 100% 不动）。所以每个变量原本的明暗层次都保留。
  *   全部是默认值时什么都不设，CSS 里原本的颜色照用 = 和 1.62 完全一样。
  * 默认颜色在 CSS 里（display.css / guest.css 的 :root），第一次调用时读出来记住；这里只写变量属于哪个色系。
- * 特效（canvas、WebGL）用 thC(颜色字串) / thGl([r, g, b])：按 FXC.thMain 转「主色」色系；主色是默认金色时原样返回 = 画面不变。
+ * 特效（canvas）用 thC(颜色字串)：按 FXC.thMain 转「主色」色系；主色是默认金色时原样返回 = 画面不变。
  * 后台线程（fx/worker.js）也载入这个文件，所以最上层不能碰 document（只在 themeApply 里用）。
  * 控制端（图片导出、电子书）没有 FXC：先 thUse(效果设定.all)，thC 就按它转。
- * 提供：themeApply(fx)（fx = 效果设定，读 thMain / thHi / thLo / thBg）、thC(c)、thGl(v)、thFxKey()、thUse(fx)、TH_PRESETS
- * 需要：无（themeApply 用 document；thC / thGl 读全局 FXC，没有就读 thUse 设的）
+ * 提供：themeApply(fx)（fx = 效果设定，读 thMain / thHi / thLo / thBg）、thC(c)、thFxKey()、thUse(fx)、TH_PRESETS
+ * 需要：无（themeApply 用 document；thC 读全局 FXC，没有就读 thUse 设的）
  */
 'use strict';
 
@@ -97,12 +97,6 @@ function thC(c) {
   if (thCCache.size > 20000) thCCache.clear();   // 保险：颜色种类太多时清掉，避免越存越多
   thCCache.set(c, o); return o;
 }
-// WebGL：[r, g, b]（0 ~ 1）→ 转过的 [r, g, b]；默认原样返回同一个数组（数值完全不变）
-function thGl(v) {
-  const f = thFxFn(); if (!f) return v;
-  return f(v.map(x => Math.round(x * 255))).map(x => x / 255);
-}
-
 function themeApply(fx) {
   const t = { main: fx?.thMain || TH_BASE.main, hi: fx?.thHi || null, lo: fx?.thLo || null, bg: fx?.thBg || TH_BASE.bg };
   const key = JSON.stringify(t); if (key === thLast) return; thLast = key;

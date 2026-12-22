@@ -21,10 +21,6 @@ let bgTick = 0;
   requestAnimationFrame(drawBg);
   const step = FXC.lite ? 4 : 2;   // 每几格画一次：2 ≈ 30 fps，省显卡 4 ≈ 15 fps（飘得很慢，看不出差别）
   if (++bgTick % step || !dust.length) return;   // 关掉时不画
-  if (REC_SKIP) {   // 导出影片快转：只移动，不画
-    for (const d of dust) { d.x += d.vx * 2; d.y += d.vy * 2; d.t += .04; if (d.y < -10 || d.x > SW + 10) { d.y = SH + 10; d.x = Math.random() * SW; } }
-    return;
-  }
   bg.clearRect(0, 0, SW, SH);
   const col = thC('#f2d48a');   // 主题颜色（shared/theme.js）
   for (const d of dust) {

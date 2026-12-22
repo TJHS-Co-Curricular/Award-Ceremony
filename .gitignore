@@ -3,7 +3,6 @@ config.json
 # data/ 整个不进 Git：每年从空的 data/ 重新开始（维护者定 2026-11-22），没有例外
 data/
 logs/
-.render-server.pid
 Result/
 *.tmp
 

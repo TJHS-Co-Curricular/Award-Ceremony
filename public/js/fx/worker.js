@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var SW = 1920, SH = 1080, PREVIEW = false, RECORD = false, REC_SKIP = false, REC_K = 1, FXC = {};
+var SW = 1920, SH = 1080, PREVIEW = false, RECORD = false, REC_K = 1, FXC = {};
 const FX_CANVAS = {};
 const $ = id => FX_CANVAS[id];
 const mkCanvas = (w = 1, h = 1) => new OffscreenCanvas(w, h);
@@ -20,7 +20,7 @@ self.onmessage = e => {
   if (m.init) {
     ({ SW, SH, PREVIEW, FXC } = m.init);
     for (const [id, c] of m.init.canvases) FX_CANVAS[id] = c;
-    // ../shared/theme.js：主题颜色 thC / thGl（主线程模式由 display.html 载入）
+    // ../shared/theme.js：主题颜色 thC（主线程模式由 display.html 载入）
     importScripts('../shared/theme.js', 'dust.js', 'flash.js', 'react.js');
     fxSizeCanvases(m.init.cw, m.init.ch);
     fxReady = true;

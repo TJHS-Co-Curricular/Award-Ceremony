@@ -6,13 +6,11 @@
  *   standby   待机画面 = 大会背景（背景 + 浮尘 + 副标题 + 活动名称 + 装饰线，名称有流光）
  *   promo     宣传背景（待机画面 + 下方的日期 / 时间 / 地点 / 其它一行）
  *   base      底层背景（舞台渐层 + 浮尘 + 边框，没有文字，其它画面后面那层）
- *   （standbybg 待机背景、greenbg 绿幕是星系 / 光河用的，1.70 拿掉了；旧的任务清单写这两个会当成 base）
  *   flash     揭晓闪光（黑底，叠加时用「滤色 / Screen」混合）
  * 循环：最后 fade 秒和开头交叉淡化，首尾接得上，播放器设「循环播放」就看不出接缝。
  * 文字是按网页实际排版逐字画到画布上的（位置、字体、渐层、阴影跟网页一样）。
  * 学校 Logo（画面左上角 #slogo）：大会背景、宣传背景、底层背景都画上去，大小 / 边距 / 不透明度照「效果控制 → 画面左上角 Logo」（用户定 2026-11-18）；
  *   揭晓闪光是叠加用的素材，不放 Logo。
- * opt.sink（服务器渲染、服务端有 NVENC 时由 lib/render.js 给）：每帧原始画面交给服务端的 ffmpeg 用显卡编码，不在浏览器编码（blob = null）。
  * 提供：recStart(opt, fx, onProgress) → Promise<{ blob, size, codec, hw, width, height, speed }>、recStill(opt, fx) → Promise<{ blob, width, height }>（一张 PNG）、recCancel()
  * 需要：stage.js、clock.js、fxconf.js、mp4.js、fx/*、render.js、main.js（booted）
  */
@@ -201,41 +199,11 @@ async function recStart(opt, fx, onProgress = () => {}) {
     return await recRun(opt, fx, onProgress, false);
   }
 }
-/* 服务器渲染 + NVENC（lib/render.js）：不在浏览器编码，每一帧原始画面（RGBA）POST 给本机服务端，由 ffmpeg 交给显卡编码。
- * 两块缓冲轮流用：上一帧在上传时，这一帧已经在读回画面。 */
-function recSink(sink, W, H) {
-  const bufs = [new Uint8Array(W * H * 4), new Uint8Array(W * H * 4)];
-  let pending = null, n = 0, ended = false;
-  const post = async (q, body) => {
-    const r = await fetch(sink.url + '&' + q, { method: 'POST', body });
-    if (!r.ok) throw Object.assign(new Error('显卡编码（NVENC）失败：' + (await r.text()).slice(0, 300)), { recSink: true });
-    return r;
-  };
-  return {
-    hw: true, codec: 'h264_nvenc', failed: () => null,
-    async push(cv, k, ctx) {
-      const buf = bufs[n++ % 2], layout = [{ offset: 0, stride: W * 4 }];
-      let fmt = 'RGBA', data = buf;
-      const f = new VideoFrame(cv, { timestamp: k });
-      try { await f.copyTo(buf, { format: 'RGBA', layout }); }
-      catch {
-        try { await f.copyTo(buf, { layout }); fmt = f.format; }
-        catch { data = new Uint8Array(ctx.getImageData(0, 0, W, H).data.buffer); fmt = 'RGBA'; }
-      } finally { f.close(); }
-      if (pending) await pending;
-      pending = post(`i=${k}&fmt=${fmt}`, data);
-    },
-    async finish() { if (pending) await pending; ended = true; const r = await post('end=1'); return { blob: null, ...(await r.json()) }; },
-    close() { if (!ended) fetch(sink.url + '&abort=1', { method: 'POST' }).catch(() => {}); }
-  };
-}
-
 // 导出前的准备（影片、图片共用）：等连上、套效果设定、决定显不显示日期地点、先跑半秒
 async function recPrepare(opt, fx) {
   recStop = false;
   for (let i = 0; !booted && i < 200; i++) await new Promise(r => setTimeout(r, 50));
   if (!booted) throw new Error('连不上服务端');
-  if (opt.content === 'standbybg' || opt.content === 'greenbg') opt.content = 'base';   // 旧名称（星系 / 光河拿掉了）
   fxPreviewSet(fx);
   await bgImgReady(); bgDraw();   // 大会背景图片（display/bgimg.js）：等载好、按影片像素画好
   REC_INFO = opt.content === 'promo'; if (lastV) standbyInfo(lastV.event);   // 宣传背景才有日期 / 时间 / 地点
@@ -274,9 +242,9 @@ async function recStill(opt, fx) {
 }
 
 async function recRun(opt, fx, onProgress, allowHw) {
-  if (typeof VideoEncoder === 'undefined' && !opt.sink) throw new Error(!isSecureContext
-    ? '浏览器只在安全连线下才给影片编码：现在是用 http://IP 打开控制端。请照控制端的说明让浏览器信任这个地址，或把「在哪里渲染」改成服务器'
-    : '这个浏览器不支持影片编码（WebCodecs），请用新版 Chrome 或 Edge，或把「在哪里渲染」改成服务器');
+  if (typeof VideoEncoder === 'undefined') throw new Error(!isSecureContext
+    ? '浏览器只在安全连线下才给影片编码：现在是用 http://IP 打开控制端。请照控制端的说明让浏览器信任这个地址'
+    : '这个浏览器不支持影片编码（WebCodecs），请用新版 Chrome 或 Edge');
   await recPrepare(opt, fx);
   const content = opt.content, fps = opt.fps === 60 ? 60 : 30, sub = 60 / fps;
   const W = $('bg').width, H = $('bg').height;
@@ -285,82 +253,66 @@ async function recRun(opt, fx, onProgress, allowHw) {
 
   const N = Math.round(opt.seconds * fps), loop = content !== 'flash' && opt.fade > 0, C = loop ? Math.min(Math.round(opt.fade * fps), Math.floor(N / 2)) : 0;
   const P = loop ? opt.seconds / Math.max(1, Math.round(opt.seconds / SHIMMER_P)) : SHIMMER_P;   // 流光周期：让影片长度刚好是整数个周期，循环时文字也接得上
-  // 编码器：服务器渲染有 NVENC 时交给服务端（recSink），否则用浏览器内建的 WebCodecs（recEncoder + mp4Mux）
-  let E;
-  if (opt.sink) E = recSink(opt.sink, W, H);
-  else {
-    const samples = []; let desc = null;
-    const X = await recEncoder(W, H, fps, Math.round(W * H * fps * (opt.bpp || .15)), (chunk, meta) => {
-      if (meta?.decoderConfig?.description) desc = new Uint8Array(meta.decoderConfig.description instanceof ArrayBuffer ? meta.decoderConfig.description : meta.decoderConfig.description.buffer || meta.decoderConfig.description);
-      const data = new Uint8Array(chunk.byteLength); chunk.copyTo(data); samples.push({ data, key: chunk.type === 'key' });
-    }, allowHw);
-    E = {
-      hw: X.hw, codec: X.codec, failed: X.failed,
-      async push(cv, k) {
-        const frame = new VideoFrame(cv, { timestamp: Math.round(k * 1e6 / fps), duration: Math.round(1e6 / fps) });
-        X.enc.encode(frame, { keyFrame: k % (fps * 2) === 0 }); frame.close();
-        while (X.enc.encodeQueueSize > 4) await new Promise(r => X.enc.addEventListener('dequeue', r, { once: true }));
-      },
-      async finish() {
-        try { await X.enc.flush(); } catch (e) { throw Object.assign(new Error('编码失败：' + e.message), { recHw: X.hw }); }
-        if (X.kind === 'avc' && !desc) throw new Error('编码器没有给出 H.264 设定');
-        onProgress(1, '封装中');
-        const blob = mp4Mux({ kind: X.kind, width: W, height: H, fps, desc, samples });
-        return { blob, size: blob.size };
-      },
-      close() { try { X.enc.close(); } catch {} }
-    };
-  }
+  // 编码器：浏览器内建的 WebCodecs（recEncoder），完成后由 mp4Mux 封装
+  const samples = []; let desc = null;
+  const X = await recEncoder(W, H, fps, Math.round(W * H * fps * (opt.bpp || .15)), (chunk, meta) => {
+    if (meta?.decoderConfig?.description) desc = new Uint8Array(meta.decoderConfig.description instanceof ArrayBuffer ? meta.decoderConfig.description : meta.decoderConfig.description.buffer || meta.decoderConfig.description);
+    const data = new Uint8Array(chunk.byteLength); chunk.copyTo(data); samples.push({ data, key: chunk.type === 'key' });
+  }, allowHw);
+  const E = {
+    hw: X.hw, codec: X.codec, failed: X.failed,
+    async push(cv, k) {
+      const frame = new VideoFrame(cv, { timestamp: Math.round(k * 1e6 / fps), duration: Math.round(1e6 / fps) });
+      X.enc.encode(frame, { keyFrame: k % (fps * 2) === 0 }); frame.close();
+      while (X.enc.encodeQueueSize > 4) await new Promise(r => X.enc.addEventListener('dequeue', r, { once: true }));
+    },
+    async finish() {
+      try { await X.enc.flush(); } catch (e) { throw Object.assign(new Error('编码失败：' + e.message), { recHw: X.hw }); }
+      if (X.kind === 'avc' && !desc) throw new Error('编码器没有给出 H.264 设定');
+      onProgress(1, '封装中');
+      const blob = mp4Mux({ kind: X.kind, width: W, height: H, fps, desc, samples });
+      return { blob, size: blob.size };
+    },
+    close() { try { X.enc.close(); } catch {} }
+  };
   const recT0 = Date.now();
   // 循环用：开头 C 帧的背景，最后几秒拿来交叉淡化。总量不大（≤ 800 MB）时直接留在显卡里（ImageBitmap，最快），
   // 太大就压成 JPEG 暂存（比 WebP 快很多；只用在淡化那几秒，看不出差别）
   const head = [], headRaw = W * H * 4 * C <= 800 * 1048576;
-  let tHead = 0, recJpg = null, recJpgCtx = null;
+  let recJpg = null, recJpgCtx = null;
   const flashAt = []; if (content === 'flash') for (let t = .3; t === .3 || t + 2.6 <= opt.seconds; t += 4) flashAt.push(t);
   let ft = 0;
-  // 分段（opt.seg = { from, to }：只输出影片第 from ~ to-1 帧；lib/render.js 把一支影片分给几个分页同时算，最后接起来）。
-  // 前面的帧快转（REC_SKIP：特效只推进状态、不画），这一段开始前 2 帧先画一次（不输出），每张画布都是最新的。
-  const seg = opt.seg, from = seg ? Math.max(0, seg.from | 0) : 0, to = seg ? Math.min(N, seg.to | 0) : N;
-  const needHead = C > 0 && to > N - C;   // 这一段包含最后的循环淡化：要先画开头那几帧
-  const total = (needHead ? C : 0) + (to - from);
+  const total = C + N;
   let done = 0;
   try {
-    for (let i = 0; i < C + to; i++) {
+    for (let i = 0; i < C + N; i++) {   // 先画开头 C 帧（循环淡化用，不输出），再画影片的 N 帧
       if (recStop) throw new Error('已取消');
       if (E.failed()) throw Object.assign(new Error('编码失败：' + E.failed().message), { recHw: E.hw });
-      const k = i - C, use = i < C ? needHead : k >= from;   // 影片里的第 k 帧；use = 这一帧要输出（或存起来淡化用）
-      REC_SKIP = !(use || (k >= from - 2 && k < from));
+      const k = i - C;   // 影片里的第 k 帧
       if (content === 'flash') { const t = i / fps; while (ft < flashAt.length && flashAt[ft] <= t) { burst(260); ft++; } }
       for (let s = 0; s < sub; s++) recTick(1000 / 60);
-      if (REC_SKIP) { if (i % 300 === 0) { onProgress(done / total, '快转到这一段'); await recYield(); } continue; }
       // 背景
       o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; o.filter = 'none';
       recBgLayer(o, content, B, W, H);
       if (i < C) {
-        if (!needHead) continue;
-        const t = Date.now();
-        // 不用 canvas.toBlob：Chrome 把它排在「空闲时间」才压，CPU 全忙时（服务器 8 个分页同时算）一张要等好几秒。
-        // 改成复制到 OffscreenCanvas 再 convertToBlob，马上压
+        // 不用 canvas.toBlob：Chrome 把它排在「空闲时间」才压，CPU 忙时会很慢。复制到 OffscreenCanvas 再 convertToBlob，马上压
         if (!headRaw && !recJpg) { recJpg = new OffscreenCanvas(W, H); recJpgCtx = recJpg.getContext('2d'); }
         if (!headRaw) recJpgCtx.drawImage(out, 0, 0);
         head.push(headRaw ? await createImageBitmap(out) : await recJpg.convertToBlob({ type: 'image/jpeg', quality: .92 }));
-        tHead += Date.now() - t;
         onProgress(++done / total, '准备循环接缝'); continue;
       }
-      if (!use) continue;   // 这一段开头前的暖身帧
       if (i >= N) {   // 最后 C 帧：慢慢换成开头的画面
         const bm = headRaw ? head[i - N] : await createImageBitmap(head[i - N]); head[i - N] = null;
         o.globalAlpha = (i - N + .5) / C; o.drawImage(bm, 0, 0); o.globalAlpha = 1; bm.close();
       }
       if (L) { o.drawImage(L.stat, 0, 0); recTitle(o, L, ((k / fps) / P) % 1); }
       if (LG) o.drawImage(LG, 0, 0);   // Logo 在最上面（循环淡化之后画，接缝时 Logo 不会闪）
-      await E.push(out, k, o);
+      await E.push(out, k);
       onProgress(++done / total, '渲染中');
       if (i % 2 === 0) await recYield();
     }
-    REC_SKIP = false;
     var res = await E.finish();
-  } finally { REC_SKIP = false; E.close(); }
+  } finally { E.close(); }
   const secs = (Date.now() - recT0) / 1000;   // 注意：录影时 performance.now 是虚拟时钟，这里用真实时间
-  return { ...res, codec: E.codec, hw: E.hw, width: W, height: H, speed: total / Math.max(.001, secs), frames: total, headSecs: tHead / 1000, renderSecs: secs - tHead / 1000 };
+  return { ...res, codec: E.codec, hw: E.hw, width: W, height: H, speed: total / Math.max(.001, secs) };
 }

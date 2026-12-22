@@ -5,8 +5,7 @@
  * 「即时套用到大屏」开：改了约 0.3 秒后自动保存并推送；关：只改右边预览（fxPreviewSet），按「套用到大屏」才推送。
  * 「照片右上角 Logo」那一组多一行上传 / 移除学校 Logo（浏览器先缩成长边 ≤ 1024 的 PNG，存 data/logo.png）。
  * 「大会背景」那一组多一行上传 / 移除背景图片（按「设定给」：所有屏幕一张，或某个屏幕单独一张；浏览器先缩成长边 ≤ 4096 的 JPEG，存 data/backgrounds/）。
- * 下方「导出影片」：开一个隐藏的输出页（record=1，display/record.js）逐帧渲染成 .mp4 下载；
- *   「在服务器渲染」：交给服务端（lib/render.js，/api/control/render）在那台电脑上渲染，这里每 1.5 秒看一次进度、提供下载。
+ * 下方「导出影片」：开一个隐藏的输出页（record=1，display/record.js）逐帧渲染成 .mp4 下载（在这台电脑的浏览器里算）。
  * 提供：fxOpen()、fxClose()、fxDirty
  * 需要：core.js（$、V、api、el、toast、store）、output.js（outDownload）
  */
@@ -28,9 +27,9 @@ async function fxOpen() {
   fxScope = scope.value;
   pv.replaceChildren(...fxScreens().map((sc, i) => el('option', { value: i }, `${sc.name || '输出页'} ${sc.width}×${sc.height}`)));
   if ([...pv.options].some(o => o.value === keepPv)) pv.value = keepPv;
-  fxBuild(); fxPvLoad(); fxStatus(); recInfo(); srvStart();
+  fxBuild(); fxPvLoad(); fxStatus(); recInfo();
 }
-function fxClose() { srvStop(); if ($('fxPv').src !== 'about:blank') $('fxPv').src = 'about:blank'; }   // 不在这页就停掉预览（省电）
+function fxClose() { if ($('fxPv').src !== 'about:blank') $('fxPv').src = 'about:blank'; }   // 不在这页就停掉预览（省电）
 
 /* ---------- 值：所有屏幕 / 单一屏幕 ---------- */
 const fxOver = k => !!(fxScope && fxData.screens[fxScope] && k in fxData.screens[fxScope]);
@@ -271,39 +270,23 @@ let recBusy = false, recFrame = null;
 // 本机能不能编码：WebCodecs 只在安全连线（https / 127.0.0.1 / 浏览器设成信任这个地址）才有
 const recLocalOk = () => typeof VideoEncoder !== 'undefined';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-// 「在哪里渲染」：记住上次的选择；第一次用时本机能编码就选本机，不能就选服务器
-try { $('recWhere').value = localStorage.getItem('ac.recWhere') || (recLocalOk() ? 'local' : 'srv'); } catch { $('recWhere').value = recLocalOk() ? 'local' : 'srv'; }
-$('recWhere').addEventListener('change', () => { try { localStorage.setItem('ac.recWhere', $('recWhere').value); } catch {} recInfo(); });
 function recInfo() {
-  const sc = fxPvScreen(), local = $('recWhere').value === 'local';
+  const sc = fxPvScreen();
   $('recRes').textContent = `${sc.width}×${sc.height}${sc.name ? '（' + sc.name + '）' : ''}`;
-  // 选了本机但这台浏览器不能编码（用 http://IP 打开）：说明怎么让浏览器信任这个地址
-  const help = $('recLocalHelp'), need = local && !recLocalOk();
+  // 这台浏览器不能编码（用 http://IP 打开）：说明怎么让浏览器信任这个地址
+  const help = $('recLocalHelp'), need = !recLocalOk();
   help.classList.toggle('hidden', !need);
   if (need) help.innerHTML = !isSecureContext
     ? `用 <b>${esc(location.origin)}</b> 打开时，浏览器默认不给网页做影片编码。要在这台电脑渲染，请做一次设定：<br>
        1. 在 Chrome 网址列打开 <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code>（Edge 用 <code>edge://flags/#unsafely-treat-insecure-origin-as-secure</code>）<br>
        2. 在框里填 <code>${esc(location.origin)}</code>，右边改成 <b>Enabled</b>，按下面的 <b>Relaunch</b> 重开浏览器<br>
-       或者：这台电脑自己跑服务端，用 <code>http://127.0.0.1</code> 打开控制端也能本机渲染。不想设定就把「在哪里渲染」改成服务器。`
-    : '这个浏览器不支持影片编码（WebCodecs），请用新版 Chrome 或 Edge，或把「在哪里渲染」改成服务器。';
-  if (!recBusy && !srvAutoDl.size) $('recState').textContent = local ? '' : '会交给服务器渲染这个屏幕，完成后自动下载到这台电脑';
+       或者：在跑服务端的那台电脑上用 <code>http://127.0.0.1</code> 打开控制端，不用设定就能导出。`
+    : '这个浏览器不支持影片编码（WebCodecs），请用新版 Chrome 或 Edge。';
 }
 $('fxPvScreen').addEventListener('change', recInfo);
 $('bRec').onclick = async () => {
   if (recBusy) return;
-  if ($('recWhere').value === 'local' && !recLocalOk()) { recInfo(); $('recState').textContent = '这台浏览器现在还不能编码：照上面的说明设定一次，或改成服务器渲染'; return; }
-  // 选了服务器：交给服务器渲染这个屏幕，完成后自动下载到这台电脑
-  if ($('recWhere').value === 'srv') {
-    const sc = fxPvScreen();
-    const job = { screen: sc.name || '*', content: $('recContent').value, seconds: +$('recSec').value || 60, fade: +$('recFade').value || 0, fps: +$('recFps').value, quality: +$('recQ').value };
-    try {
-      const r = await api('POST', '/api/control/render', { jobs: [job], parallel: +$('srvPar').value || undefined });
-      r.ids.forEach(id => srvAutoDl.add(id));
-      $('recState').textContent = '已交给服务器渲染，完成后会自动下载；进度在下面';
-      srvRefresh();
-    } catch (e) { $('recState').textContent = '没有导出：' + e.message; }
-    return;
-  }
+  if (!recLocalOk()) { recInfo(); $('recState').textContent = '这台浏览器现在还不能编码：照上面的说明设定一次'; return; }
   const sc = fxPvScreen(), opt = {
     content: $('recContent').value, seconds: Math.min(600, Math.max(3, +$('recSec').value || 60)),
     fade: Math.min(10, Math.max(0, +$('recFade').value || 0)), fps: +$('recFps').value, bpp: +$('recQ').value
@@ -350,56 +333,3 @@ $('bStill').onclick = async () => {
   $('bRec').disabled = $('bStill').disabled = false;
 };
 
-/* ---------- 服务器渲染：交给服务端（lib/render.js）在那台电脑上渲染，这里只看进度、下载 ---------- */
-let srvPoll = 0, srvSig = '';
-const srvAutoDl = new Set();   // 由「开始导出」交给服务器的任务：完成后自动下载
-const SRV_NAME = { standby: '大会背景', promo: '宣传背景', base: '底层背景', flash: '揭晓闪光' };
-const srvMB = b => (b / 1048576).toFixed(1) + ' MB';
-function srvStart() { srvFill(); srvRefresh(); clearInterval(srvPoll); srvPoll = setInterval(srvRefresh, 1500); }
-function srvStop() { clearInterval(srvPoll); srvPoll = 0; }
-function srvFill() {
-  const sel = $('srvScreen'), keep = sel.value;
-  sel.replaceChildren(el('option', { value: '*' }, '全部屏幕'), ...(V?.screens || []).map(sc => el('option', { value: sc.name }, `${sc.name} ${sc.width}×${sc.height}`)));
-  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
-}
-async function srvRefresh() {
-  let st; try { st = await api('GET', '/api/control/render'); } catch { return; }
-  $('srvAvail').textContent = st.available ? `服务端 CPU ${st.cpus} 核 · 编码：${st.encoder?.ok ? st.encoder.label : '浏览器内建'}${st.gpu ? ' · 画面：' + st.gpu : ''}` : '⚠ ' + st.reason;
-  $('srvAvail').title = st.encoder?.reason || '';
-  $('srvAvail').style.color = st.available ? '' : 'var(--warn)';
-  $('bSrvRender').disabled = !st.available;
-  if (!$('srvPar').dataset.set) { $('srvPar').value = st.parallel; $('srvPar').dataset.set = '1'; }
-  const sig = JSON.stringify([st.jobs, st.files]); if (sig === srvSig) return; srvSig = sig;   // 没变就不重画
-  for (const j of st.jobs) if (srvAutoDl.has(j.id) && ['done', 'error', 'canceled'].includes(j.state)) {
-    srvAutoDl.delete(j.id);
-    if (j.state === 'done') {
-      const a = el('a', { href: '/api/control/render/file?name=' + encodeURIComponent(j.file), download: j.file });
-      document.body.append(a); a.click(); a.remove();
-      $('recState').textContent = `完成（服务器渲染）：${srvMB(j.size)} · ${j.encoder || ''}，已下载`;
-    } else $('recState').textContent = '服务器渲染' + (j.state === 'error' ? '失败：' + j.error : '已取消');
-  }
-  const jobs = [...st.jobs].reverse();
-  $('srvJobs').replaceChildren(...jobs.map(j => {
-    const active = j.state === 'queued' || j.state === 'running';
-    const info = j.state === 'done' ? `${srvMB(j.size)} · ${j.codec?.startsWith('avc') ? 'H.264' : 'VP9'} · ${j.encoder || (j.hw ? '显卡编码' : 'CPU 编码')} · 每秒 ${j.speed?.toFixed(1)} 帧 · ${Math.round((j.ended - j.started) / 1000)} 秒${j.headSecs != null ? `（接缝 ${j.headSecs.toFixed(1)} 秒 / 渲染 ${j.renderSecs.toFixed(1)} 秒）` : ''}`
-      : j.state === 'error' ? '失败：' + j.error : j.state === 'running' ? `${j.what} ${(j.prog * 100).toFixed(0)}%` : j.what;
-    return el('div', { class: 'srvrow' },
-      el('span', {}, `#${j.id} ${SRV_NAME[j.content]} · ${j.screen} ${j.width}×${j.height} · ${j.seconds}s · ${j.fps}fps`),
-      el('div', { class: 'autobar' }, el('i', { style: `width:${(j.prog * 100).toFixed(1)}%;${j.state === 'error' ? 'background:var(--bad)' : j.state === 'done' ? 'background:var(--go)' : ''}` })),
-      el('span', { class: 'muted' }, info),
-      active ? el('button', { onclick: () => api('POST', '/api/control/render/cancel', { id: j.id }).then(srvRefresh).catch(e => toast(e.message, true)) }, '取消')
-        : j.state === 'done' ? el('a', { href: '/api/control/render/file?name=' + encodeURIComponent(j.file), download: j.file }, '下载') : el('span'));
-  }));
-  $('srvFiles').replaceChildren(...(st.files.length ? [el('div', { class: 'muted', style: 'font-size:12px;margin:6px 0 2px' }, `服务端已有的影片（${st.files.length}）`)] : []),
-    ...st.files.map(f => el('div', { class: 'srvrow file' },
-      el('span', {}, f.name), el('span', { class: 'muted' }, `${srvMB(f.size)} · ${new Date(f.mtime).toLocaleString('zh-CN', { hour12: false })}`),
-      el('a', { href: '/api/control/render/file?name=' + encodeURIComponent(f.name), download: f.name }, '下载'),
-      el('button', { onclick: () => { if (confirm(`删除服务端上的「${f.name}」？`)) api('POST', '/api/control/render/delete', { name: f.name }).then(srvRefresh).catch(e => toast(e.message, true)); } }, '删除'))));
-}
-$('bSrvRender').onclick = async () => {
-  const job = { screen: $('srvScreen').value, content: $('recContent').value, seconds: +$('recSec').value || 60, fade: +$('recFade').value || 0,
-    fps: +$('recFps').value, quality: +$('recQ').value };
-  if (fxDirty) toast('提醒：效果设定还没套用到大屏，服务器会用已保存的设定');
-  try { const r = await api('POST', '/api/control/render', { jobs: [job], parallel: +$('srvPar').value || 1 }); toast(`已交给服务器：${r.added} 支`); srvRefresh(); }
-  catch (e) { toast('服务器渲染失败：' + e.message, true); }
-};

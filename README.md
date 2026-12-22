@@ -204,35 +204,6 @@ OBS 的浏览器来源开着硬件加速时（AMD 内置显卡特别明显），
 
 所以输出页会**自动换新**：每揭晓 5 次、或每隔 3 分钟（「效果控制 → 输出页」可调，0 = 不按这一项），就在后面悄悄载入一份新的画面。新画面一样跟着现场走，等两份显示同一个画面、动画和照片都画完时（例如「先一后全」两位之间），旧的淡出丢掉，占用的内存一起释放。观众看不出来，不会黑屏、不会闪。网址加 `&renew=0` 可完全关掉。
 
-### 服务器渲染（从控制端叫服务端渲染）
-
-「效果控制 → 导出影片」下方的 **在服务器渲染**：选屏幕（或「全部屏幕」）、同时几支，按「交给服务器渲染」，影片就在**服务端那台电脑**上渲染，不占你正在用的电脑。进度每 1.5 秒更新、可以取消；完成后在下面的清单下载或删除（文件存在服务端的 `Result/影片/`）。
-
-- **「在哪里渲染」**（导出影片那一排）：选「这台电脑」在你的浏览器渲染；选「服务器」按「开始导出」就交给服务器渲染这个屏幕，完成后自动下载到你的电脑。
-- 用 `http://IP` 打开控制端时，浏览器默认不给网页做影片编码。要在这台电脑渲染，先做一次设定：打开 `chrome://flags/#unsafely-treat-insecure-origin-as-secure`（Edge 是 `edge://flags/…`），填控制端地址（例如 `http://192.168.1.10`），设成 Enabled，再按 Relaunch。用 `http://127.0.0.1` 打开的不用设定。
-- 用上面同一组设定（内容、长度、循环淡化、帧率、画质）；效果用服务端已保存的设定（还没「套用到大屏」的改动不算）。
-- 服务端需要 Node.js 22+（exe 已内建）和 Chrome / Edge；没有的话这里会显示原因。
-- 从外面连进来用控制端：把你的 IP 加进 `config.json` 的 `allowedNetworks`；服务器在公网上的话建议用 SSH 通道（`ssh -L 8080:127.0.0.1:端口 用户@服务器`，再开 `http://127.0.0.1:8080/control`），不必对外开端口。
-
-### 在远端服务器批量导出影片（Linux / macOS）
-
-```bash
-./start.sh render                                   # 每个屏幕各导出一支 60 秒待机画面（循环淡接 2 秒、30 fps、画质高）
-./start.sh render tools/render-jobs.example.json    # 按任务清单导出（可以一次导很多支）
-./start.sh render 任务.json --parallel 3 --out /data/videos
-```
-
-- 需要 **Node.js 22+** 和 **Google Chrome**（建议，H.264 编码最完整；Chromium 也可以，可能只能用 VP9）。Chrome 不在 PATH 就 `export CHROME=/路径/chrome`。
-- 服务端没在跑会自动在后台开（输出写到 `logs/render-server.log`），导完自动关；名单加密的话会问口令，或先 `export AWARD_PASS=口令`。
-- 影片存到 `Result/影片/`（不进 Git），文件名和控制端导出的一样。效果设定用 `data/fx.json`，先在控制端「效果控制」调好再导。
-- **任务清单**（`tools/render-jobs.example.json`）：`screen`（屏幕名称，`"*"` = 全部）、`content`（`standby` / `promo` / `base` / `flash`；旧清单写的 `standbybg` / `greenbg` 会当成 `base`）、`seconds`、`fade`、`fps`（30 / 60）、`quality`（标准 / 高 / 极高）、`file`（可省略）。
-- **多核**：`--parallel N` 同时开几个 Chrome 分页（默认 CPU 核心数 ÷ 2，每个分页约用一个核心）。有 ffmpeg 时，6 秒以上的影片会自动切成几段同时算，最后无缝接起来，所以单支影片也能吃满多核。命令行其实是把任务交给服务端的队列（和网页版同一个），所以网页上也看得到进度；按 Ctrl+C 会取消这一批。
-- ⚠ 服务器要装中文字体（例如 `sudo apt install fonts-noto-cjk`），或在「奖项编辑」上传字体文件，否则活动名称会变成方块。
-- **显卡 / 多核编码（建议装 ffmpeg：`sudo apt install ffmpeg`）**：有 ffmpeg 时，浏览器只画画面，编码交给 ffmpeg——先用 **NVENC（NVIDIA 显卡，例如 Tesla P40）**，不行用 **x264（CPU 多核）**。没有 ffmpeg 才用浏览器内建编码（Linux Chrome 用不到 NVIDIA 显卡编码，而且慢）。控制端「在服务器渲染」和命令行都会显示用了哪一种。
-  - NVENC 不能用、显示「Cannot load libnvidia-encode」之类：装上和驱动同版本的 `libnvidia-encode-版本号`（例如 `sudo apt install libnvidia-encode-580-server`）。
-  - Chrome 画画面也会自动试着用显卡（Vulkan / EGL），状态栏「画面：」显示实际用到的显卡；显示「CPU 模拟」就是没用上（不影响结果，只是慢一点）。纯命令行服务器通常要补装图形驱动组件（例如 `sudo apt install libnvidia-gl-580-server vulkan-tools`，`vulkaninfo --summary` 看得到显卡），再用 `node tools/gpu-check.js` 看哪一组参数用得上，装好后要重启服务端。
-  - 关掉：`RENDER_NVENC=0`（不用 NVENC）、`RENDER_FFMPEG=0`（不用 ffmpeg）、`RENDER_GPU=off`（Chrome 不试显卡）。
-
 ### 性能
 
 - 特效（浮尘、闪光）默认在**后台线程**计算和画图，不占网页主线程，多核心电脑上两个屏幕会分开跑。浏览器不支持时自动改回一般方式（也可在网址加 `&worker=0` 强制）。
@@ -253,6 +224,7 @@ OBS 的浏览器来源开着硬件加速时（AMD 内置显卡特别明显），
 - **分辨率** = 上面「预览」选的屏幕（主屏 4096×1280、副屏 1216×896…），每个屏幕各导出一次。
 - **长度**（秒）、**帧率**（30 / 60）、**画质**（标准 / 高 / 极高）。
 - **循环接缝淡化**：影片最后几秒和开头交叉淡化，播放器开「循环播放」就看不出从头开始（设 0 = 不循环）。
+- 用 `http://IP` 打开控制端时，浏览器默认不给网页做影片编码。先做一次设定：打开 `chrome://flags/#unsafely-treat-insecure-origin-as-secure`（Edge 是 `edge://flags/…`），填控制端地址（例如 `http://192.168.1.10`），设成 Enabled，再按 Relaunch。在跑服务端的电脑上用 `http://127.0.0.1` 打开就不用设定。
 - 逐帧离线渲染：电脑慢只是导出久一点（60 秒的 4K 宽屏可能要几分钟），影片本身不会掉帧。导出时请留在这一页，可以按「取消」。
 - 用的是这一页目前的效果设定（包括还没套用到大屏的），所以可以先调好再导出。活动名称、副标题、字体取自现场数据。
 - 编码：先要求**显卡编码**（NVIDIA NVENC / AMD / Intel），不支持才用 CPU；格式优先 H.264（兼容性最好），不支持时改用 VP9（OBS、VLC、Windows 都能播）。完成时会显示用了哪一种、每秒算几帧。需要新版 Chrome 或 Edge。

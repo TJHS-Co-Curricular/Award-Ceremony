@@ -55,8 +55,7 @@ const ebNotePic = w => { const d = (w.detail || '').trim(); return /^[^\n/\\]+\.
 const EB_TOC_LH = 58, EB_TOC_HEAD = 260;                   // 目录每行高度、标题区高度
 const EB_GAL_FIRST = 6, EB_GAL_N = 8;                      // 集锦第一页 6 张（上面有标题），之后每页 8 张
 // 幕后花絮（用户定 2026-11-21）：拍立得样式（白框 + 下面一行说明，微微歪一点），每页 2 × 3 = 6 张
-const EB_BTS_PAD = 18, EB_BTS_W = EB_CELL_W - 30, EB_BTS_PH = (EB_CELL_W - 30 - EB_BTS_PAD * 2) / 1.5, EB_BTS_CAP = 96;
-const EB_BTS_H = EB_BTS_PAD + EB_BTS_PH + EB_BTS_CAP, EB_BTS_GAP = 40, EB_BTS_N = 6;
+const EB_BTS_PAD = 18, EB_BTS_CAP = 96, EB_BTS_N = 6;
 
 /* ---- 设置（data/ebook.json） ---- */
 const EB_DEF = () => ({ coverSub: '颁奖纪念特刊', coverYear: true, showSid: false, topFirst: true, color: '', paper: 'cream',
