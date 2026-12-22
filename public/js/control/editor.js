@@ -102,6 +102,17 @@ function textToWinners(t) {
     .filter((p) => p[0])
     .map(([name, ...rest]) => makeWinner(name, rest));
 }
+/* 同组一起改名（维护者 2026-12-22）：第 i 个奖项的 key（dept / section / group）原本是 was，
+ * 找出前后相邻、还是这个名称的奖项（分类还要在同一个大类里）。没填过名称 = 没有同组。 */
+function sameRun(L, i, key, was) {
+  const out = [];
+  if (!was) return out;
+  const ok = (x) => x && (x[key] || "") === was && (key !== "group" || (x.section || "") === (L[i].section || ""));
+  for (let k = i - 1; ok(L[k]); k--) out.unshift(k);
+  for (let k = i + 1; ok(L[k]); k++) out.push(k);
+  return out;
+}
+const catOpen = new Set();   // 点开了「归类」的奖项（编号；还没保存的新奖项没有编号，用奖项本身）：重画卡片后保持打开
 function renderEditor() {
   if (!draft) return;
   $("evTitle").value = draft.event.title;
@@ -144,6 +155,7 @@ function renderEditor() {
       placeholder:
         `姓名 | 班级 | 学号 | ${socL()} | 照片.jpg | 备注 | 类型（团体 / 个人） | 得主`,
       class: "secret",
+      wrap: "off",   // 一位一行，太长就左右拉，不折行
     });
     ta.value = winnersToText(a.winners);
     const warn = el("span", {
@@ -176,6 +188,9 @@ function renderEditor() {
       enavSoon();
     });
     const cnt = el("span", { class: "tag" }, `${a.winners.length} 位`);
+    const path = el("span", { class: "path" });   // 「部门 › 大类 › 分类」
+    const showPath = () => { path.textContent = [a.dept, a.section, a.group].filter(Boolean).join(" › ") || "还没填大类、分类"; };
+    showPath();
     const ins = {};
     const inp = (key, ph, max = 160) => {
       const x = el("input", { placeholder: ph, maxlength: max });
@@ -183,10 +198,13 @@ function renderEditor() {
       ins[key] = x;
       x.addEventListener("input", () => {
         a[key] = x.value;
+        showPath();
         setDirty(true);
         enavSoon();   // 左边目录跟着改名
       });
       const pair = { title: "subtitle", group: "groupSub", section: "sectionSub", dept: "deptSub" }[key];
+      let was = x.value;   // 改之前的名称：用来找同组的奖项
+      x.addEventListener("focus", () => { was = a[key] || ""; });   // 英文可能被自动带出过，开始改的时候再记一次
       if (pair)
         x.addEventListener("change", () => {
           // 「团体网站比赛Societies' Website Competition」→ 自动拆成中文 + 英文
@@ -194,6 +212,7 @@ function renderEditor() {
           if (sp && !a[pair]) {
             a[key] = x.value = sp[0];
             a[pair] = ins[pair].value = sp[1];
+            showPath();
             setDirty(true);
           }
           if ((key === "group" || key === "section" || key === "dept") && a[key] && !a[pair]) {
@@ -206,6 +225,31 @@ function renderEditor() {
               setDirty(true);
             }
           }
+        });
+      const main = { groupSub: "group", sectionSub: "section", deptSub: "dept" }[key] || (key !== "title" && pair ? key : "");
+      if (main)
+        x.addEventListener("change", () => {
+          const old = was, now = a[key] || "";
+          was = now;
+          if (old === now) return;
+          const isName = main === key, L = draft.awards;
+          // 改名称：找原本同名的；改英文：同组里英文和原本一样的
+          const run = sameRun(L, i, main, isName ? old : a[main] || "").filter((k) => isName || (L[k][key] || "") === old);
+          if (!run.length) return;
+          const what = { dept: "部门", section: "大类", group: "分类" }[main] + (isName ? "" : "英文");
+          if (!confirm(`${what}「${old || "（空）"}」改成「${now || "（空）"}」。\n\n同一组还有 ${run.length} 个奖项，要一起改吗？\n「确定」= 一起改\n「取消」= 只改这一个`)) return;
+          for (const k of run) {
+            L[k][key] = now;
+            if (isName) L[k][pair] = a[pair] || "";   // 名称改了，英文跟这一个一样
+          }
+          setDirty(true);
+          // 等光标移到下一格再重画，重画后光标放回同一格
+          setTimeout(() => {
+            const box = $("ec" + i), all = (c) => [...c.querySelectorAll("input,select,textarea")];
+            const at = box ? all(box).indexOf(document.activeElement) : -1;
+            renderEditor();
+            if (at >= 0) all($("ec" + i))[at]?.focus({ preventScroll: true });
+          });
         });
       return x;
     };
@@ -233,12 +277,12 @@ function renderEditor() {
     const chunkRow = el(
       "label",
       {
+        title: "例：15 位、每 5 位一组 → 01–05 逐一出现 → 01–05 合集 → 06–10 逐一出现 → 06–10 合集 ……",
         style:
           "display:flex;gap:8px;align-items:center;margin:-2px 0 10px;font-size:13px;color:var(--muted)",
       },
       "先一后全分组：",
       chunk,
-      el("span", {}, "（例：15 位、每 5 位一组 → 01–05 逐一出现 → 01–05 合集 → 06–10 逐一出现 → 06–10 合集 ……）"),
     );
     chunkRow.classList.toggle("hidden", a.revealMode !== "firstall");
     mode.onchange = () => {
@@ -286,6 +330,30 @@ function renderEditor() {
             "删除",
           ),
         ),
+        el(
+          "div",
+          { class: "row3" },
+          el(
+            "label",
+            { class: "f" },
+            el("span", {}, "奖项名称"),
+            inp("title", "例如：学业优异奖（可直接贴「中文English」）", 120),
+          ),
+          el(
+            "label",
+            { class: "f" },
+            el("span", {}, "副标题（可空）"),
+            inp("subtitle", "例如：Academic Excellence"),
+          ),
+          el("label", { class: "f" }, el("span", {}, "揭晓方式"), mode),
+        ),
+        chunkRow,
+        el("label", { class: "f" }, el("span", {}, `获奖者（每行一位）：姓名 | 班级 | 学号 | ${socL()} | 照片 | 备注 | 类型 | 得主`), ta),
+        // 归类：设好后很少改，平常只显示一行（维护者 2026-12-22）
+        el(
+          "details",
+          { class: "ecat", open: catOpen.has(a.id || a) ? "" : null, ontoggle: (e) => { if (e.target.open) catOpen.add(a.id || a); else catOpen.delete(a.id || a); } },
+          el("summary", {}, "归类 ", path),
         el(
           "div",
           { class: "grid2", style: "margin-bottom:10px" },
@@ -407,25 +475,7 @@ function renderEditor() {
             a.group ? null : el("span", {}, "（要先填分类）"),
           );
         })(),
-        el(
-          "div",
-          { class: "row3" },
-          el(
-            "label",
-            { class: "f" },
-            el("span", {}, "奖项名称"),
-            inp("title", "例如：学业优异奖（可直接贴「中文English」）", 120),
-          ),
-          el(
-            "label",
-            { class: "f" },
-            el("span", {}, "副标题（可空）"),
-            inp("subtitle", "例如：Academic Excellence"),
-          ),
-          el("label", { class: "f" }, el("span", {}, "揭晓方式"), mode),
         ),
-        chunkRow,
-        el("label", { class: "f" }, el("span", {}, "获奖者（每行一位）"), ta),
       ),
     );
   });

@@ -46,6 +46,14 @@ test('追加：开头年份不同也并进同一个奖项；替换全部：沿�
   const add = C.importText(text, old); assert.equal(add.length, 1); assert.deepEqual(add[0].winners.map(w => w.name), ['旧', '测试甲']); assert.equal(add[0].revealMode, 'firstall');
   const rep = C.importText(text, old, true); assert.equal(rep[0].id, 'keep'); assert.deepEqual(rep[0].winners.map(w => w.name), ['测试甲']);
 });
+test('同组一起改名：只找相邻同名的奖项，分类还要同一个大类（维护者 2026-12-22）', () => {
+  const L = [['A', 'x'], ['A', 'x'], ['B', 'x'], ['B', 'x'], ['A', 'y'], ['A', 'y'], ['', ''], ['', '']].map(([section, group]) => ({ section, group }));
+  const run = (i, key, was) => JSON.parse(C.run(`JSON.stringify(sameRun(${JSON.stringify(L)}, ${i}, '${key}', '${was}'))`));
+  assert.deepEqual(run(1, 'section', 'A'), [0]);      // 后面隔开的 A 不是同一组
+  assert.deepEqual(run(2, 'group', 'x'), [3]);        // 大类 A 里的 x 是另一组
+  L[4].section = '新名'; assert.deepEqual(run(4, 'section', 'A'), [5]);   // 这一个已经改了，用旧名找
+  assert.deepEqual(run(6, 'section', ''), []);        // 原本没填 = 没有同组
+});
 test('奖项编辑的名单文字：转出去再读回来完全一样', () => {
   const ws = [{ name: '测试甲', cls: '高一', sid: '01', soc: 'A01', detail: '第一行\n第"二"行', photo: '1.jpg', win: true }, { name: '测试学会', type: 'team' }, { name: '测试乙', detail: '007.jpg' }];
   assert.deepEqual(JSON.parse(C.run(`JSON.stringify(textToWinners(winnersToText(${JSON.stringify(ws)})))`)), ws);
